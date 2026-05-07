@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A.R.C.A.N.E. — Operação Devorador de Mentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Black+Ops+One&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#06040f;--bg-mid:#0b0818;--bg-panel:#0d0a1e;--bg-card:#100d22;
+  --purple:#8b2be2;--purple-hi:#b44dff;--purple-lo:#3d0e6e;--purple-glow:rgba(180,77,255,0.3);
+  --teal:#00f5c4;--teal-lo:#00412f;--teal-glow:rgba(0,245,196,0.25);
+  --red:#ff3f6c;--red-lo:#4a0018;--amber:#ffb800;--green:#39ff76;
+  --text:#cdc7e8;--text-dim:#6b5f99;--text-ghost:#2d2650;
+  --border:#1e1840;--border-hi:#3d2f7a;
+  --f-title:'Black Ops One',monospace;--f-ui:'Rajdhani',sans-serif;
+  --f-mono:'Share Tech Mono',monospace;--f-body:'Exo 2',sans-serif;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);--bounce:cubic-bezier(0.34,1.56,0.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);min-height:100dvh;overflow-x:hidden;cursor:default;user-select:none;-webkit-user-select:none;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.025;pointer-events:none;z-index:9999;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(139,43,226,0.012) 3px,rgba(139,43,226,0.012) 6px);pointer-events:none;z-index:9998;}
+
+/* SCREEN SYSTEM */
+.screen{display:none;min-height:100dvh;align-items:center;justify-content:center;flex-direction:column;position:relative;z-index:10}
+.screen.active{display:flex}
+.screen.scrollable{justify-content:flex-start;overflow-y:auto;padding:2rem 1rem}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;animation:float-up linear infinite;opacity:0;}
+@keyframes float-up{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:0.3}100%{transform:translateY(-20px) translateX(30px);opacity:0}}
+
+#building-bg{position:fixed;bottom:0;left:0;right:0;pointer-events:none;z-index:2;height:45vh;}
+
+/* TYPOGRAPHY */
+.title-xl{font-family:var(--f-title);font-size:clamp(2.2rem,6vw,4.5rem);line-height:1;letter-spacing:2px}
+.title-lg{font-family:var(--f-title);font-size:clamp(1.4rem,4vw,2.6rem);line-height:1.1;letter-spacing:1px}
+.title-md{font-family:var(--f-ui);font-size:clamp(1rem,2.5vw,1.4rem);font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.mono{font-family:var(--f-mono);letter-spacing:1px}
+.label{font-family:var(--f-mono);font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim)}
+.glow-purple{text-shadow:0 0 20px var(--purple-hi),0 0 40px var(--purple-glow)}
+.glow-teal{text-shadow:0 0 20px var(--teal),0 0 40px var(--teal-glow)}
+.glow-red{text-shadow:0 0 20px var(--red)}
+.color-purple{color:var(--purple-hi)}.color-teal{color:var(--teal)}.color-red{color:var(--red)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--f-ui);font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:3px;cursor:pointer;transition:all 0.2s var(--ease);border:2px solid;background:transparent;white-space:nowrap;position:relative;overflow:hidden;}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.04) 50%,transparent 60%);transform:translateX(-100%);transition:transform 0.4s;}
+.btn:hover::before{transform:translateX(100%)}
+.btn-xl{padding:1rem 3rem;font-size:1.1rem}.btn-lg{padding:0.8rem 2.2rem;font-size:0.95rem}
+.btn-md{padding:0.6rem 1.6rem;font-size:0.85rem}.btn-sm{padding:0.45rem 1rem;font-size:0.75rem;letter-spacing:1px}
+.btn-purple{color:var(--purple-hi);border-color:var(--purple-hi);box-shadow:0 0 20px var(--purple-glow),inset 0 0 20px rgba(139,43,226,0.04)}
+.btn-purple:hover{background:rgba(180,77,255,0.1);box-shadow:0 0 40px var(--purple-glow),inset 0 0 30px rgba(139,43,226,0.08);transform:translateY(-2px)}
+.btn-teal{color:var(--teal);border-color:var(--teal);box-shadow:0 0 18px var(--teal-glow)}
+.btn-teal:hover{background:rgba(0,245,196,0.08);box-shadow:0 0 36px var(--teal-glow);transform:translateY(-2px)}
+.btn-red{color:var(--red);border-color:var(--red)}
+.btn-red:hover{background:rgba(255,63,108,0.1);box-shadow:0 0 30px rgba(255,63,108,0.3)}
+.btn-ghost{color:var(--text-dim);border-color:var(--border-hi);font-family:var(--f-mono);font-size:0.75rem;letter-spacing:1px}
+.btn-ghost:hover{color:var(--teal);border-color:var(--teal)}
+.btn:disabled{opacity:0.3;cursor:not-allowed;pointer-events:none}
+
+/* PANEL */
+.panel{border:1px solid var(--border-hi);background:rgba(13,10,30,0.92);backdrop-filter:blur(8px);border-radius:6px;position:relative;overflow:hidden;}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--purple-hi),transparent);animation:scan-line 4s linear infinite;}
+@keyframes scan-line{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.panel-teal::before{background:linear-gradient(90deg,transparent,var(--teal),transparent)}
+.panel-red::before{background:linear-gradient(90deg,transparent,var(--red),transparent);animation-duration:1.5s}
+.hidden{display:none!important}
+
+/* ═══ REAL BUILDING MAP ═══ */
+.rb-wrap{max-width:500px;margin:1.2rem auto;}
+.rb-section-label{font-family:var(--f-mono);font-size:0.65rem;color:var(--text-dim);letter-spacing:3px;text-align:center;margin-bottom:0.5rem;text-transform:uppercase;}
+.rb-building{border:2px solid #2a2050;border-radius:4px 4px 0 0;overflow:visible;position:relative;box-shadow:0 0 30px rgba(139,43,226,0.15),0 0 60px rgba(139,43,226,0.05);}
+.rb-antenna-wrap{position:absolute;top:-32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;}
+.rb-antenna-pole{width:2px;height:24px;background:linear-gradient(180deg,transparent,#2a2050);}
+.rb-antenna-ball{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red),0 0 20px rgba(255,63,108,0.5);animation:dot-blink 1s ease-in-out infinite;margin-bottom:2px;}
+.rb-rooftop{background:linear-gradient(180deg,#0a0620,#0d0825);border-bottom:2px solid #2a2050;padding:0.45rem 1rem;display:flex;align-items:center;justify-content:space-between;}
+.rb-roof-title{font-family:var(--f-mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:3px;}
+.rb-roof-sub{font-family:var(--f-mono);font-size:0.58rem;color:#2a2050;letter-spacing:2px;}
+.rb-floor{display:grid;grid-template-columns:40px 1fr 40px;border-bottom:1px solid #1e1840;min-height:58px;}
+.rb-wall{background:repeating-linear-gradient(0deg,rgba(255,255,255,0.012) 0,rgba(255,255,255,0.012) 1px,transparent 1px,transparent 9px),#070519;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:0.48rem;color:#1e1840;letter-spacing:1px;writing-mode:vertical-rl;text-orientation:mixed;}
+.rb-face{flex:1;display:flex;align-items:stretch;border-left:1px solid #1e1840;border-right:1px solid #1e1840;}
+.rb-win-col{width:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 0;background:rgba(0,0,0,0.2);}
+.rb-win-col:first-child{border-right:1px solid #1e1840;}
+.rb-win-col:last-child{border-left:1px solid #1e1840;}
+.rb-window{width:16px;height:13px;border-radius:1px;border:1px solid;position:relative;overflow:hidden;}
+.rb-window::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.08) 0%,transparent 55%);}
+.rb-info{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0.35rem 0.7rem;gap:0.5rem;}
+.rb-apt-num{font-family:var(--f-title);font-size:1.05rem;letter-spacing:1px;min-width:34px;}
+.rb-monster-e{font-size:1.35rem;}
+.rb-criteria-info{text-align:right;}
+.rb-div-badges{font-family:var(--f-title);font-size:0.72rem;letter-spacing:1px;display:block;}
+.rb-div-name{font-family:var(--f-mono);font-size:0.52rem;color:var(--text-dim);letter-spacing:1px;display:block;margin-top:1px;}
+/* Floor color themes */
+.rb-f1{background:#060a08;}.rb-f1 .rb-window{border-color:#1a3020;background:#091208;}.rb-f1 .rb-apt-num,.rb-f1 .rb-div-badges{color:var(--green);}
+.rb-f2{background:#060a07;}.rb-f2 .rb-window{border-color:#1a2812;background:#081208;}.rb-f2 .rb-apt-num,.rb-f2 .rb-div-badges{color:#aaff00;}
+.rb-f3{background:#0a0900;}.rb-f3 .rb-window{border-color:#2a2000;background:#0e0c00;}.rb-f3 .rb-apt-num,.rb-f3 .rb-div-badges{color:var(--amber);}
+.rb-f4{background:#0a0700;}.rb-f4 .rb-window{border-color:#2a1500;background:#100800;}.rb-f4 .rb-apt-num,.rb-f4 .rb-div-badges{color:#ff8800;}
+.rb-f5{background:#0a0406;}.rb-f5 .rb-window{border-color:#2a0810;background:#12020c;}.rb-f5 .rb-apt-num,.rb-f5 .rb-div-badges{color:var(--red);}
+.rb-boss-floor{background:linear-gradient(180deg,#16093a 0%,#0e0625 100%);animation:boss-floor-pulse 3s ease-in-out infinite;}
+@keyframes boss-floor-pulse{0%,100%{background:linear-gradient(180deg,#16093a 0%,#0e0625 100%)}50%{background:linear-gradient(180deg,#220d50 0%,#180a38 100%)}}
+.rb-boss-floor .rb-window{border-color:#5a1a8a;background:#200a3e;box-shadow:0 0 5px rgba(180,77,255,0.35);}
+.rb-boss-floor .rb-apt-num{color:var(--purple-hi);text-shadow:0 0 8px var(--purple-glow);}
+.rb-boss-floor .rb-div-badges{color:var(--purple-hi);}
+.rb-boss-badge-pill{font-family:var(--f-mono);font-size:0.55rem;letter-spacing:2px;padding:0.12rem 0.4rem;border-radius:2px;background:rgba(180,77,255,0.15);border:1px solid var(--purple-hi);color:var(--purple-hi);display:block;margin-top:2px;animation:diff-boss 1.5s ease-in-out infinite;}
+.rb-entrance{background:#050318;border-top:2px solid #2a2050;display:grid;grid-template-columns:40px 1fr 40px;min-height:42px;}
+.rb-entrance-wall{background:repeating-linear-gradient(0deg,rgba(255,255,255,0.012) 0,rgba(255,255,255,0.012) 1px,transparent 1px,transparent 9px),#070519;}
+.rb-entrance-face{border-left:1px solid #1e1840;border-right:1px solid #1e1840;display:flex;align-items:center;justify-content:center;gap:0.8rem;padding:0 0.6rem;}
+.rb-door{width:22px;height:32px;background:#020110;border:1px solid #2a2050;border-radius:3px 3px 0 0;flex-shrink:0;}
+.rb-entrance-text{font-family:var(--f-mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:3px;}
+.rb-agents-bar{background:rgba(0,245,196,0.05);border:2px solid rgba(0,245,196,0.3);border-top:none;border-radius:0 0 4px 4px;display:flex;align-items:center;justify-content:center;gap:0.8rem;padding:0.45rem 1rem;}
+.rb-agents-label{font-family:var(--f-mono);font-size:0.65rem;color:var(--teal);letter-spacing:2px;}
+@media(max-width:480px){
+  .rb-wall{font-size:0;width:28px;}
+  .rb-floor{grid-template-columns:28px 1fr 28px;}
+  .rb-div-name{display:none;}
+  .rb-apt-num{font-size:0.9rem;}
+  .rb-monster-e{font-size:1.1rem;}
+}
+
+/* ═══ MONSTER HP BAR ═══ */
+.monster-hp-section{border:1px solid rgba(255,63,108,0.35);background:rgba(30,0,12,0.4);border-radius:4px;padding:0.65rem 1rem;margin-bottom:0.8rem;}
+.hp-title{font-family:var(--f-mono);font-size:0.65rem;color:var(--red);letter-spacing:2px;display:block;margin-bottom:0.35rem;}
+.hp-track{width:100%;height:16px;background:rgba(0,0,0,0.6);border-radius:8px;overflow:hidden;border:1px solid rgba(255,63,108,0.25);}
+.hp-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#cc0030,#ff3f6c,#ff8090);transition:width 0.5s ease;box-shadow:0 0 8px rgba(255,63,108,0.5);position:relative;overflow:hidden;}
+.hp-fill::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0%,transparent 70%,rgba(255,255,255,0.08) 70%,rgba(255,255,255,0.08) 100%);background-size:18px 100%;animation:hp-stripe 0.8s linear infinite;}
+@keyframes hp-stripe{from{background-position:0 0}to{background-position:18px 0}}
+.hp-row{display:flex;align-items:center;justify-content:space-between;margin-top:0.3rem;}
+.hp-pct{font-family:var(--f-title);font-size:0.9rem;color:var(--red);}
+.hp-name{font-family:var(--f-mono);font-size:0.58rem;color:var(--text-dim);letter-spacing:1px;}
+@keyframes hp-resist{0%{filter:brightness(1) saturate(1)}30%{filter:brightness(2.5) saturate(2);transform:scaleX(1.01)}100%{filter:brightness(1) saturate(1)}}
+.hp-hit{animation:hp-resist 0.5s ease;}
+@keyframes hp-death{0%{width:100%}60%{width:8%;opacity:1}80%{width:3%;opacity:0.5}100%{width:0%;opacity:0}}
+
+/* ═══ MISSION 1 COMPLETE ═══ */
+#screen-m1-complete{background:radial-gradient(ellipse at center,#020d10 0%,var(--bg) 70%);text-align:center;padding:2rem 1.5rem;overflow-y:auto;justify-content:flex-start;}
+.m1c-wrap{width:min(640px,96vw);margin:auto;padding:2rem 0;}
+.m1c-stars{font-size:3rem;animation:celebrate-bounce 0.7s var(--bounce) forwards;margin-bottom:0.5rem;display:block;}
+.m1c-title{font-family:var(--f-title);font-size:clamp(1.8rem,6vw,3rem);color:var(--teal);text-shadow:0 0 30px var(--teal),0 0 60px var(--teal-glow);letter-spacing:3px;margin-bottom:0.5rem;}
+.m1c-sub{font-family:var(--f-mono);font-size:0.72rem;color:var(--teal);letter-spacing:4px;margin-bottom:1.5rem;}
+.m1c-story{background:rgba(0,245,196,0.04);border:1px solid rgba(0,245,196,0.2);border-left:3px solid var(--teal);border-radius:4px;padding:1.2rem 1.5rem;text-align:left;font-size:0.92rem;line-height:1.85;margin-bottom:1.5rem;}
+.m1c-story strong{color:var(--teal)}.m1c-story em{color:var(--purple-hi);font-style:normal;}
+.m1c-classify{font-family:var(--f-mono);font-size:0.65rem;letter-spacing:3px;color:var(--text-dim);margin-bottom:1rem;padding:0.4rem 0.8rem;border:1px dashed var(--border-hi);display:inline-block;border-radius:3px;}
+.m1c-perf-label{font-family:var(--f-mono);font-size:0.68rem;color:var(--text-dim);letter-spacing:2px;margin-bottom:0.6rem;}
+.m1c-badge{display:inline-block;font-family:var(--f-title);font-size:1.3rem;padding:0.4rem 1.2rem;border-radius:3px;letter-spacing:2px;margin-bottom:1.5rem;}
+.badge-s{background:rgba(57,255,118,0.12);border:2px solid var(--green);color:var(--green);text-shadow:0 0 10px var(--green);}
+.badge-a{background:rgba(0,245,196,0.1);border:2px solid var(--teal);color:var(--teal);}
+.badge-b{background:rgba(255,184,0,0.1);border:2px solid var(--amber);color:var(--amber);}
+.badge-c{background:rgba(255,136,0,0.08);border:2px solid #ff8800;color:#ff8800;}
+
+/* ═══ MISSION 2 INTRO ═══ */
+#screen-m2-intro{background:radial-gradient(ellipse 80% 60% at 50% 20%,#0a0818 0%,var(--bg) 70%);text-align:center;padding:2rem 1.5rem;justify-content:flex-start;overflow-y:auto;}
+.m2i-wrap{width:min(640px,96vw);margin:auto;padding:1.5rem 0;}
+.m2i-case-tag{font-family:var(--f-mono);font-size:0.65rem;color:var(--red);letter-spacing:4px;border:1px solid var(--red);padding:0.2rem 0.7rem;border-radius:2px;margin-bottom:0.8rem;display:inline-block;animation:headline-flash 2s ease-in-out infinite;}
+.m2i-icon{font-size:clamp(3rem,10vw,5rem);animation:ghost-float 3s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(180,77,255,0.5));display:block;margin-bottom:0.5rem;}
+@keyframes ghost-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.m2i-title{font-family:var(--f-title);font-size:clamp(1.2rem,4vw,2rem);color:var(--purple-hi);text-shadow:0 0 20px var(--purple-glow);letter-spacing:2px;margin-bottom:0.3rem;}
+.m2i-sub{font-family:var(--f-mono);font-size:0.68rem;color:var(--text-dim);letter-spacing:3px;margin-bottom:1.2rem;}
+.m2i-dossier{padding:1.2rem 1.5rem;border:1px solid var(--border-hi);border-left:3px solid var(--purple-hi);background:rgba(139,43,226,0.05);border-radius:4px;text-align:left;font-size:0.9rem;line-height:1.8;margin-bottom:1.4rem;}
+.m2i-dossier strong{color:var(--purple-hi)}.m2i-dossier em{color:var(--teal);font-style:normal;}
+
+/* ═══ HOSPITAL FLOOR PLAN MAP ═══ */
+.hosp-wrap{max-width:500px;margin:1.2rem auto 1.6rem;}
+.hosp-label{font-family:var(--f-mono);font-size:0.65rem;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:0.5rem;}
+.hosp-plan{border:2px solid #2a1650;border-radius:4px;background:#050314;overflow:hidden;box-shadow:0 0 30px rgba(139,43,226,0.1);}
+.hosp-nameplate{background:linear-gradient(90deg,#0a0620,#120930,#0a0620);border-bottom:1px solid #2a1650;padding:0.4rem 0.8rem;display:flex;align-items:center;justify-content:space-between;}
+.hosp-nameplate-title{font-family:var(--f-mono);font-size:0.62rem;color:var(--purple-hi);letter-spacing:3px;}
+.hosp-nameplate-sub{font-family:var(--f-mono);font-size:0.55rem;color:#2a1650;letter-spacing:2px;}
+/* BOSS room - full width */
+.hosp-boss-room{background:linear-gradient(135deg,#1a0840,#120630);border-bottom:2px solid #6a1aaa;padding:0.65rem 1rem;display:flex;align-items:center;gap:0.8rem;animation:boss-floor-pulse 3s ease-in-out infinite;}
+.hosp-boss-room .hr-num{color:var(--purple-hi);font-family:var(--f-title);font-size:1rem;letter-spacing:1px;}
+.hosp-boss-room .hr-name{color:var(--purple-hi);font-family:var(--f-title);font-size:0.75rem;letter-spacing:1px;}
+.hosp-boss-room .hr-topic{color:#6a3aaa;font-family:var(--f-mono);font-size:0.55rem;letter-spacing:1px;}
+.hosp-boss-ghost{font-size:1.6rem;animation:ghost-float 2s ease-in-out infinite;filter:drop-shadow(0 0 10px var(--purple-hi));}
+.hosp-boss-badge{font-family:var(--f-mono);font-size:0.52rem;color:var(--purple-hi);border:1px solid var(--purple-hi);padding:0.1rem 0.4rem;border-radius:2px;background:rgba(180,77,255,0.1);animation:diff-boss 1.5s ease-in-out infinite;display:block;margin-top:2px;}
+/* Corridor between floors */
+.hosp-corridor{height:14px;background:repeating-linear-gradient(90deg,#08061a,#08061a 6px,#060416 6px,#060416 12px);border-top:1px solid #1a1038;border-bottom:1px solid #1a1038;display:flex;align-items:center;justify-content:center;gap:1.5rem;}
+.hosp-corridor span{font-family:var(--f-mono);font-size:0.52rem;color:#1e1040;letter-spacing:2px;}
+/* Two rooms side by side */
+.hosp-pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #1a1038;}
+.hosp-room{padding:0.55rem 0.8rem;display:flex;align-items:center;gap:0.55rem;border-right:1px solid #1a1038;}
+.hosp-room:last-child{border-right:none;}
+.hosp-room-icon{font-size:1.1rem;}
+.hosp-room-info{flex:1;}
+.hosp-room-ala{font-family:var(--f-mono);font-size:0.5rem;letter-spacing:2px;margin-bottom:1px;}
+.hosp-room-name{font-family:var(--f-title);font-size:0.72rem;letter-spacing:1px;}
+.hosp-room-topic{font-family:var(--f-mono);font-size:0.5rem;opacity:0.6;margin-top:1px;}
+/* Full width ground floor */
+.hosp-reception{background:#07140a;border-bottom:2px solid #1a4020;padding:0.55rem 1rem;display:flex;align-items:center;gap:0.7rem;}
+.hosp-reception .hr-num{color:var(--green);font-family:var(--f-title);font-size:0.9rem;}
+.hosp-reception .hr-name{color:var(--green);font-family:var(--f-title);font-size:0.72rem;}
+.hosp-reception .hr-topic{color:#1a4020;font-family:var(--f-mono);font-size:0.5rem;letter-spacing:1px;}
+/* Entrance strip */
+.hosp-entrance{background:#030212;border-bottom:1px solid #1a1038;padding:0.4rem;display:flex;align-items:center;justify-content:center;gap:0.6rem;}
+.hosp-entrance-door{width:18px;height:26px;background:#020110;border:1px solid #2a1650;border-radius:2px 2px 0 0;}
+.hosp-entrance-label{font-family:var(--f-mono);font-size:0.58rem;color:#2a1650;letter-spacing:3px;}
+/* Agents bar */
+.hosp-agents{background:rgba(0,245,196,0.04);border:2px solid rgba(0,245,196,0.25);border-top:none;border-radius:0 0 4px 4px;display:flex;align-items:center;justify-content:center;gap:0.8rem;padding:0.5rem 1rem;}
+.hosp-agents-label{font-family:var(--f-mono);font-size:0.62rem;color:var(--teal);letter-spacing:2px;}
+/* Room color themes */
+.hr-e{background:#0a0a18;}.hr-e .hosp-room-ala{color:var(--red);}.hr-e .hosp-room-name{color:var(--red);}
+.hr-d{background:#0c0914;}.hr-d .hosp-room-ala{color:#ff8800;}.hr-d .hosp-room-name{color:#ff8800;}
+.hr-c{background:#0a0c18;}.hr-c .hosp-room-ala{color:var(--amber);}.hr-c .hosp-room-name{color:var(--amber);}
+.hr-b{background:#080c14;}.hr-b .hosp-room-ala{color:#aaff00;}.hr-b .hosp-room-name{color:#aaff00;}
+@media(max-width:480px){.hosp-pair{grid-template-columns:1fr;}.hosp-room{border-right:none;border-bottom:1px solid #1a1038;}.hosp-room:last-child{border-bottom:none;}}
+
+/* Ghost phase theming (mission 2 vaccine = capsule) */
+.ghost-phase-header{font-family:var(--f-title);font-size:0.9rem;color:var(--purple-hi);letter-spacing:2px;}
+.capsule-btn .vaccine-ml{color:var(--purple-hi);}
+.capsule-btn:hover:not(:disabled){border-color:var(--purple-hi)!important;background:rgba(180,77,255,0.08)!important;box-shadow:0 0 14px var(--purple-glow)!important;}
+.capsule-btn.correct-vaccine{border-color:var(--green)!important;}
+
+/* ═══ SPLASH SCREEN ═══ */
+#screen-splash{background:#000;justify-content:center;align-items:center;overflow:hidden;padding:2rem 1.5rem;}
+.splash-wrap{position:relative;z-index:10;width:min(680px,96vw);text-align:center;}
+#screen-splash::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0;pointer-events:none;z-index:1;animation:static-fade 2s ease forwards;}
+@keyframes static-fade{0%{opacity:0.09}100%{opacity:0}}
+.splash-terminal{font-family:var(--f-mono);font-size:clamp(0.7rem,1.8vw,0.88rem);color:#00ff88;text-align:left;max-width:520px;margin:0 auto;padding:1.5rem 1.6rem;border:1px solid #00ff8828;border-radius:4px;background:rgba(0,255,136,0.03);min-height:140px;position:relative;}
+.splash-terminal::before{content:'TERMINAL — A.R.C.A.N.E. SECURE CHANNEL';position:absolute;top:-1px;left:0;right:0;font-size:0.55rem;letter-spacing:3px;color:#00ff8855;border-bottom:1px solid #00ff8818;padding:0.25rem 0.6rem;background:rgba(0,255,136,0.05);}
+.term-line{display:block;line-height:2;letter-spacing:1px;}
+.term-line::before{content:'▸ ';color:#00ff8870;}
+.term-cursor{display:inline-block;width:8px;height:1em;background:#00ff88;vertical-align:text-bottom;animation:cursor-blink 0.8s step-end infinite;margin-left:2px;}
+@keyframes cursor-blink{0%,100%{opacity:1}50%{opacity:0}}
+.splash-logo{opacity:0;transform:scale(0.95);}
+.splash-logo.show{animation:splash-logo-in 0.9s var(--bounce) forwards;}
+@keyframes splash-logo-in{0%{opacity:0;transform:scale(0.88) skewX(5deg)}60%{opacity:1;transform:scale(1.05) skewX(-1deg)}100%{opacity:1;transform:none}}
+.splash-logo-sigla{font-family:var(--f-title);font-size:clamp(3.5rem,12vw,7rem);color:var(--purple-hi);letter-spacing:16px;text-shadow:0 0 40px var(--purple-hi),0 0 80px var(--purple-glow),0 0 160px rgba(139,43,226,0.15);animation:splash-glitch 6s 1s infinite;display:block;line-height:1;}
+@keyframes splash-glitch{0%,84%,100%{text-shadow:0 0 40px var(--purple-hi),0 0 80px var(--purple-glow);transform:none}85%{text-shadow:4px 0 var(--teal),-4px 0 var(--red);transform:translateX(3px) skewX(-2deg)}86%{text-shadow:-3px 0 var(--teal),3px 0 var(--red);transform:translateX(-3px)}87%{text-shadow:0 0 60px var(--purple-hi);transform:none}91%{text-shadow:2px 0 var(--red),-2px 0 var(--teal);transform:translateX(-1px)}92%{text-shadow:0 0 40px var(--purple-hi),0 0 80px var(--purple-glow);transform:none}}
+.splash-logo-fullname{font-family:var(--f-mono);font-size:clamp(0.55rem,1.4vw,0.72rem);color:var(--text-dim);letter-spacing:2px;border:1px solid var(--border-hi);padding:0.3rem 1.2rem;border-radius:2px;display:inline-block;margin-top:0.7rem;}
+.splash-divider{width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--purple-hi),transparent);margin:1.2rem auto;opacity:0.4;}
+.splash-story-line{font-family:var(--f-body);font-size:clamp(0.88rem,2vw,1.05rem);line-height:1.8;color:var(--text);opacity:0;transform:translateY(10px);margin:0.5rem 0;}
+.splash-story-line.show{animation:story-in 0.7s var(--ease) forwards;}
+@keyframes story-in{to{opacity:1;transform:none}}
+.splash-story-line strong{color:var(--purple-hi)}
+.splash-story-line em{color:var(--teal);font-style:normal}
+.splash-cta{opacity:0;transform:translateY(16px);}
+.splash-cta.show{animation:story-in 0.9s var(--ease) forwards;}
+.splash-cta-headline{font-family:var(--f-title);font-size:clamp(1rem,3.5vw,1.5rem);color:var(--teal);text-shadow:0 0 20px var(--teal),0 0 40px var(--teal-glow);letter-spacing:4px;margin-bottom:1.2rem;animation:headline-flash 2.5s ease-in-out infinite;}
+.splash-enter-btn{font-size:1.05rem;padding:1rem 2.8rem;font-family:var(--f-title);letter-spacing:3px;animation:p-purple 2s ease-in-out infinite;}
+.splash-skip{position:fixed;bottom:1.2rem;right:1.5rem;font-family:var(--f-mono);font-size:0.68rem;letter-spacing:2px;color:#222;background:none;border:none;cursor:pointer;transition:color 0.3s;z-index:20;padding:0.4rem 0.6rem;}
+.splash-skip:hover{color:var(--text-dim);}
+
+#screen-intro{background:radial-gradient(ellipse 80% 60% at 50% 20%,#150830 0%,var(--bg) 70%);text-align:center;padding:2rem 1.5rem;}
+.arcane-logo{display:flex;flex-direction:column;align-items:center;gap:0.4rem;margin-bottom:1.5rem;}
+.logo-sigla{font-family:var(--f-title);font-size:clamp(3rem,10vw,6rem);color:var(--purple-hi);letter-spacing:14px;text-shadow:0 0 40px var(--purple-hi),0 0 80px var(--purple-glow),0 0 120px rgba(139,43,226,0.2);animation:logo-breathe 3s ease-in-out infinite;}
+.logo-sigla span{color:#fff;text-shadow:none}
+@keyframes logo-breathe{0%,100%{text-shadow:0 0 40px var(--purple-hi),0 0 80px var(--purple-glow)}50%{text-shadow:0 0 60px var(--purple-hi),0 0 120px rgba(139,43,226,0.5),0 0 180px rgba(139,43,226,0.2)}}
+.logo-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:dot-blink 1.5s ease-in-out infinite;vertical-align:middle;margin:0 1px;}
+@keyframes dot-blink{0%,100%{opacity:1;box-shadow:0 0 12px var(--teal)}50%{opacity:0.3;box-shadow:0 0 4px var(--teal)}}
+.logo-fullname{font-family:var(--f-mono);font-size:clamp(0.6rem,1.5vw,0.8rem);color:var(--text-dim);letter-spacing:3px;border:1px solid var(--border-hi);padding:0.25rem 1.2rem;border-radius:2px;text-transform:uppercase;}
+.alien-illustration{font-size:clamp(4rem,12vw,8rem);animation:alien-float 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(180,77,255,0.6));margin:0.5rem 0;}
+@keyframes alien-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-15px) rotate(2deg)}}
+.intro-headline{font-family:var(--f-title);font-size:clamp(1rem,3vw,1.6rem);color:var(--red);text-shadow:0 0 20px var(--red);letter-spacing:3px;margin:0.5rem 0;animation:headline-flash 2s ease-in-out infinite;}
+@keyframes headline-flash{0%,100%{opacity:1}50%{opacity:0.7}}
+.mission-dossier{max-width:620px;margin:1.5rem auto;padding:1.4rem 1.8rem;border:1px solid var(--border-hi);border-left:3px solid var(--purple-hi);background:rgba(139,43,226,0.06);border-radius:4px;text-align:left;}
+.dossier-stamp{font-family:var(--f-mono);font-size:0.68rem;color:var(--red);letter-spacing:4px;border:1px solid var(--red);padding:0.15rem 0.6rem;display:inline-block;margin-bottom:0.8rem;transform:rotate(-1deg);}
+.dossier-text{font-size:0.92rem;line-height:1.8;color:var(--text)}
+.dossier-text strong{color:var(--purple-hi);font-family:var(--f-ui);font-weight:700}
+.dossier-text em{color:var(--teal);font-style:normal;font-family:var(--f-mono)}
+.objective-tags{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;}
+.tag{font-family:var(--f-mono);font-size:0.7rem;letter-spacing:2px;padding:0.25rem 0.7rem;border-radius:2px;}
+.tag-purple{background:rgba(180,77,255,0.15);border:1px solid var(--purple-hi);color:var(--purple-hi)}
+.tag-teal{background:rgba(0,245,196,0.1);border:1px solid var(--teal);color:var(--teal)}
+.tag-red{background:rgba(255,63,108,0.12);border:1px solid var(--red);color:var(--red)}
+.intro-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.8rem}
+
+/* ═══ REGISTER SCREEN ═══ */
+#screen-register{background:radial-gradient(ellipse 80% 60% at 50% 20%,#150830 0%,var(--bg) 70%);text-align:center;padding:2rem 1.5rem;justify-content:flex-start;overflow-y:auto;}
+.register-container{width:min(600px,96vw);text-align:left;}
+.register-header{text-align:center;margin-bottom:2rem;}
+.register-panel{padding:2rem;border:1px solid var(--border-hi);background:rgba(13,10,30,0.95);border-radius:8px;border-top:3px solid var(--teal);}
+.field-group{margin-bottom:1.2rem;}
+.field-label{font-family:var(--f-mono);font-size:0.72rem;color:var(--teal);letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:0.4rem;}
+.field-input{width:100%;padding:0.75rem 1rem;background:rgba(0,0,0,0.4);border:1.5px solid var(--border-hi);border-radius:4px;color:var(--text);font-family:var(--f-ui);font-size:1rem;font-weight:600;letter-spacing:1px;outline:none;transition:all 0.2s;user-select:text;-webkit-user-select:text;}
+.field-input:focus{border-color:var(--teal);box-shadow:0 0 12px var(--teal-glow);background:rgba(0,245,196,0.03);}
+.field-input::placeholder{color:var(--text-ghost);font-weight:400;}
+.players-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;}
+.register-divider{border:none;border-top:1px solid var(--border);margin:1.2rem 0;}
+.team-preview{padding:0.8rem 1rem;background:rgba(0,245,196,0.05);border:1px solid rgba(0,245,196,0.2);border-radius:4px;margin-bottom:1.2rem;font-family:var(--f-mono);font-size:0.82rem;color:var(--teal);display:none;}
+.team-preview.visible{display:block;}
+.register-warning{font-family:var(--f-mono);font-size:0.68rem;color:var(--text-dim);letter-spacing:1px;text-align:center;margin-top:1rem;line-height:1.6;padding:0.6rem;border:1px dashed var(--border);border-radius:3px;}
+.register-warning span{color:var(--red);}
+
+/* ═══ HUD ═══ */
+.hud{width:100%;max-width:min(960px,98vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0.75rem 1.2rem;border-bottom:1px solid var(--border);background:rgba(6,4,15,0.95);backdrop-filter:blur(8px);position:sticky;top:0;z-index:50;gap:1rem;}
+.hud-agent{display:flex;flex-direction:column;gap:2px}
+.hud-agent-name{font-family:var(--f-ui);font-size:0.88rem;font-weight:700;color:var(--purple-hi);letter-spacing:1px}
+.hud-agent-label{font-family:var(--f-mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:2px}
+.hud-team-name{font-family:var(--f-mono);font-size:0.7rem;color:var(--teal);letter-spacing:1px;margin-top:1px;}
+.hud-center{text-align:center}
+.hud-floor{font-family:var(--f-title);font-size:1rem;color:var(--teal);letter-spacing:2px;text-shadow:0 0 10px var(--teal-glow)}
+.hud-floor-sub{font-family:var(--f-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:2px;margin-top:2px}
+.hud-lives{display:flex;gap:0.3rem;justify-content:flex-end;align-items:center}
+.life-icon{font-size:1.1rem;transition:all 0.3s;filter:drop-shadow(0 0 4px var(--red))}
+.life-icon.lost{opacity:0.15;filter:none;transform:scale(0.8)}
+.progress-bar-wrap{width:120px;height:5px;background:rgba(255,255,255,0.06);border-radius:3px;margin-left:auto;margin-top:4px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--purple-hi),var(--teal));transition:width 0.8s var(--ease)}
+
+/* ═══ BUILDING MAP ═══ */
+.building-map-section{width:min(960px,98vw);margin-bottom:1rem}
+.building-map-label{font-family:var(--f-mono);font-size:0.68rem;color:var(--text-dim);letter-spacing:3px;display:block;margin-bottom:0.4rem}
+.building-map-svg{width:100%;filter:drop-shadow(0 0 10px rgba(139,43,226,0.2))}
+
+/* ═══ GAME SCREEN ═══ */
+#screen-game{justify-content:flex-start;align-items:center;background:radial-gradient(ellipse 60% 50% at 50% 0%,#0f0520 0%,var(--bg) 70%);padding-bottom:2rem;}
+
+/* ═══ DOOR ═══ */
+.apartment-section{width:min(960px,98vw);display:grid;grid-template-columns:200px 1fr;gap:1.2rem;margin-bottom:1rem;}
+.door-visual{display:flex;flex-direction:column;align-items:center;gap:0.6rem;}
+.door-frame{width:140px;height:190px;border:3px solid var(--border-hi);border-radius:6px 6px 0 0;background:linear-gradient(180deg,#0d0820 0%,#08051a 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;box-shadow:0 0 20px rgba(139,43,226,0.2),inset 0 0 20px rgba(0,0,0,0.5);transition:all 0.4s;}
+.door-frame.unlocked{border-color:var(--teal);box-shadow:0 0 30px var(--teal-glow),inset 0 0 20px rgba(0,245,196,0.05);}
+.door-frame.locked{border-color:var(--red);animation:door-shake 0.5s ease;}
+@keyframes door-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.door-number{font-family:var(--f-title);font-size:1.8rem;color:var(--text-dim);letter-spacing:2px}
+.door-lock{font-size:2.5rem;filter:drop-shadow(0 0 8px var(--red));animation:lock-pulse 2s ease-in-out infinite}
+@keyframes lock-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1);filter:drop-shadow(0 0 14px var(--red))}}
+.door-unlocked-icon{font-size:2.5rem;filter:drop-shadow(0 0 10px var(--teal))}
+.door-keypad{width:100%;padding:0.5rem;background:rgba(0,0,0,0.3);border-top:1px solid var(--border);text-align:center;}
+.door-keypad-label{font-family:var(--f-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:2px}
+.door-keypad-display{font-family:var(--f-mono);font-size:0.9rem;color:var(--teal);letter-spacing:3px;margin-top:2px;min-height:1.2em;}
+.door-apt-label{font-family:var(--f-ui);font-weight:700;font-size:0.9rem;color:var(--text-dim);letter-spacing:2px}
+.challenge-area{display:flex;flex-direction:column;gap:1rem}
+
+/* ═══ CHALLENGE PANEL ═══ */
+.challenge-panel-inner{padding:1.4rem 1.6rem}
+.challenge-room-header{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;}
+.challenge-difficulty{font-family:var(--f-mono);font-size:0.65rem;letter-spacing:2px;padding:0.2rem 0.6rem;border-radius:2px;border:1px solid;}
+.diff-1{color:#39ff76;border-color:#39ff76;background:rgba(57,255,118,0.08)}
+.diff-2{color:#aaff00;border-color:#aaff00;background:rgba(170,255,0,0.08)}
+.diff-3{color:var(--amber);border-color:var(--amber);background:rgba(255,184,0,0.08)}
+.diff-4{color:#ff8800;border-color:#ff8800;background:rgba(255,136,0,0.08)}
+.diff-5{color:var(--red);border-color:var(--red);background:rgba(255,63,108,0.1)}
+.diff-6{color:var(--purple-hi);border-color:var(--purple-hi);background:rgba(180,77,255,0.12);animation:diff-boss 1s ease-in-out infinite}
+@keyframes diff-boss{0%,100%{box-shadow:0 0 6px var(--purple-glow)}50%{box-shadow:0 0 18px var(--purple-glow)}}
+.challenge-scenario{font-size:0.9rem;line-height:1.75;color:var(--text);padding:0.8rem 1rem;border:1px dashed var(--border-hi);background:rgba(139,43,226,0.04);border-radius:4px;margin-bottom:1rem;}
+.challenge-scenario strong{color:var(--purple-hi)}
+.challenge-scenario em{color:var(--teal);font-style:normal}
+
+/* Hint - collapsible, hidden by default */
+.hint-toggle-btn{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,245,196,0.06);border:1px solid rgba(0,245,196,0.25);border-radius:4px;padding:0.4rem 0.8rem;cursor:pointer;font-family:var(--f-mono);font-size:0.72rem;color:var(--teal);letter-spacing:2px;transition:all 0.2s;margin-bottom:0.8rem;}
+.hint-toggle-btn:hover{background:rgba(0,245,196,0.12);border-color:var(--teal);}
+.hint-toggle-btn .arrow{transition:transform 0.2s;}
+.hint-toggle-btn.open .arrow{transform:rotate(180deg);}
+.hint-box{padding:0.7rem 1rem;border:1px solid rgba(0,245,196,0.25);background:rgba(0,245,196,0.04);border-radius:4px;font-size:0.85rem;line-height:1.7;color:var(--teal);margin-bottom:1rem;animation:slide-in 0.3s var(--ease);}
+.hint-title{font-family:var(--f-mono);font-size:0.68rem;letter-spacing:3px;color:var(--teal);display:block;margin-bottom:0.3rem;}
+
+/* Password phase */
+.password-display{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.password-choice{padding:0.6rem 1rem;border:1.5px solid var(--border-hi);border-radius:4px;background:rgba(0,0,0,0.3);font-family:var(--f-mono);font-size:1.1rem;color:var(--text-dim);cursor:pointer;transition:all 0.18s;min-width:70px;text-align:center;letter-spacing:2px;}
+.password-choice:hover:not(:disabled){border-color:var(--purple-hi);color:var(--purple-hi);background:rgba(180,77,255,0.08);box-shadow:0 0 12px var(--purple-glow);transform:translateY(-2px);}
+.password-choice.selected{border-color:var(--teal);color:var(--teal);background:rgba(0,245,196,0.08);box-shadow:0 0 12px var(--teal-glow);}
+.password-choice.wrong{border-color:var(--red);color:var(--red);background:rgba(255,63,108,0.08);animation:wrong-shake 0.4s ease;}
+.password-choice.correct{border-color:var(--green);color:var(--green);background:rgba(57,255,118,0.1);box-shadow:0 0 14px rgba(57,255,118,0.3);}
+@keyframes wrong-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.password-question{font-family:var(--f-ui);font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.8rem;line-height:1.5;}
+
+/* Vaccine phase */
+.alien-in-room{font-size:clamp(3rem,8vw,5rem);animation:alien-rage 0.5s ease-in-out infinite alternate;filter:drop-shadow(0 0 20px var(--red));text-align:center;display:block;margin:0.5rem 0;}
+@keyframes alien-rage{0%{transform:scale(1) rotate(-3deg)}100%{transform:scale(1.08) rotate(3deg)}}
+.vaccine-meter{background:rgba(0,0,0,0.4);border:1px solid var(--border-hi);border-radius:4px;padding:0.8rem 1rem;margin-bottom:1rem;}
+.meter-label{font-family:var(--f-mono);font-size:0.68rem;color:var(--text-dim);letter-spacing:2px;display:block;margin-bottom:0.4rem}
+.meter-track{width:100%;height:10px;background:rgba(255,255,255,0.06);border-radius:5px;overflow:hidden}
+.meter-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--purple-hi),var(--teal));transition:width 0.5s var(--ease);box-shadow:0 0 8px var(--teal-glow);}
+.meter-value{font-family:var(--f-title);font-size:1rem;color:var(--teal);margin-top:0.3rem;text-align:right;letter-spacing:1px}
+.vaccine-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.7rem;margin-top:0.8rem;}
+.vaccine-btn{padding:0.75rem;border:1.5px solid var(--border-hi);border-radius:4px;background:rgba(0,0,0,0.3);cursor:pointer;transition:all 0.2s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.3rem;}
+.vaccine-btn:hover:not(:disabled){border-color:var(--teal);background:rgba(0,245,196,0.06);box-shadow:0 0 14px var(--teal-glow);transform:translateY(-2px);}
+.vaccine-btn.correct-vaccine{border-color:var(--green);background:rgba(57,255,118,0.12);box-shadow:0 0 20px rgba(57,255,118,0.35);animation:vaccine-win 0.6s var(--bounce);}
+@keyframes vaccine-win{0%{transform:scale(0.9)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.vaccine-btn.wrong-vaccine{border-color:var(--red);background:rgba(255,63,108,0.1);animation:wrong-shake 0.4s ease;}
+.vaccine-btn:disabled{cursor:default}
+.vaccine-ml{font-family:var(--f-title);font-size:1.3rem;color:var(--teal)}
+.vaccine-unit{font-family:var(--f-mono);font-size:0.65rem;color:var(--text-dim);letter-spacing:2px}
+.vaccine-icon{font-size:1.4rem}
+
+/* Feedback */
+.feedback-toast{font-family:var(--f-ui);font-size:0.9rem;font-weight:600;min-height:2rem;padding:0.5rem 0.8rem;border-radius:3px;letter-spacing:1px;transition:all 0.3s;}
+.feedback-toast.ok{color:var(--green)}.feedback-toast.err{color:var(--red)}.feedback-toast.info{color:var(--teal)}
+.phase-label{font-family:var(--f-mono);font-size:0.68rem;letter-spacing:3px;color:var(--text-dim);display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;}
+.phase-dot{width:7px;height:7px;border-radius:50%;animation:dot-blink 1.5s ease-in-out infinite}
+.phase-dot-purple{background:var(--purple-hi);box-shadow:0 0 6px var(--purple-hi)}.phase-dot-red{background:var(--red);box-shadow:0 0 6px var(--red)}.phase-dot-teal{background:var(--teal);box-shadow:0 0 6px var(--teal)}
+
+/* ═══ TRANSITION OVERLAY ═══ */
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:999;opacity:0;pointer-events:none;transition:opacity 0.4s;background:rgba(6,4,15,0.97);}
+.overlay.show{opacity:1;pointer-events:all}
+.overlay-icon{font-size:4rem;animation:icon-pop 0.5s var(--bounce);margin-bottom:0.8rem}
+@keyframes icon-pop{0%{transform:scale(0.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.overlay-title{font-family:var(--f-title);font-size:clamp(1.4rem,5vw,2.5rem);letter-spacing:3px;text-align:center}
+.overlay-sub{font-family:var(--f-mono);font-size:0.8rem;color:var(--text-dim);letter-spacing:3px;margin-top:0.5rem}
+
+/* ═══ VIRUS ABORT OVERLAY ═══ */
+#overlay-virus{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(74,0,24,0.98);display:none;}
+#overlay-virus.show{display:flex;animation:virus-appear 0.3s ease;}
+@keyframes virus-appear{0%{opacity:0;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+.virus-icon{font-size:6rem;animation:virus-pulse 0.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 40px var(--red));}
+@keyframes virus-pulse{0%{transform:scale(1)}100%{transform:scale(1.15)}}
+.virus-title{font-family:var(--f-title);font-size:clamp(2rem,6vw,4rem);color:var(--red);text-shadow:0 0 40px var(--red),0 0 80px rgba(255,63,108,0.5);letter-spacing:4px;text-align:center;margin-top:1rem;}
+.virus-subtitle{font-family:var(--f-mono);font-size:clamp(0.8rem,2vw,1.1rem);color:#ff8888;letter-spacing:3px;text-align:center;margin-top:0.8rem;max-width:500px;line-height:1.7;}
+.virus-timer{font-family:var(--f-title);font-size:3rem;color:var(--red);margin-top:1.5rem;text-shadow:0 0 20px var(--red);}
+.virus-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 4px,rgba(255,63,108,0.05) 4px,rgba(255,63,108,0.05) 8px);pointer-events:none;}
+
+/* ═══ SECURITY TOAST ═══ */
+#security-toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%) translateY(-100px);z-index:8000;background:rgba(74,0,24,0.95);border:1px solid var(--red);border-radius:4px;padding:0.7rem 1.4rem;font-family:var(--f-mono);font-size:0.8rem;color:var(--red);letter-spacing:2px;transition:transform 0.3s var(--bounce);box-shadow:0 0 20px rgba(255,63,108,0.4);backdrop-filter:blur(8px);}
+#security-toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ═══ REFERENCE CARD ═══ */
+.reference-card{width:min(960px,98vw);margin-bottom:1rem;}
+.ref-toggle{width:100%;text-align:left;padding:0.6rem 1rem;background:rgba(139,43,226,0.06);border:1px solid var(--border-hi);border-radius:4px;cursor:pointer;font-family:var(--f-mono);font-size:0.75rem;color:var(--text-dim);letter-spacing:2px;transition:all 0.2s;display:flex;align-items:center;justify-content:space-between;}
+.ref-toggle:hover{color:var(--purple-hi);border-color:var(--purple-hi)}
+.ref-body{padding:0.8rem 1rem;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-top:none;border-radius:0 0 4px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;}
+.ref-body.hidden{display:none}
+.ref-item{padding:0.6rem 0.8rem;border:1px solid var(--border);border-radius:3px;background:rgba(139,43,226,0.04)}
+.ref-num{font-family:var(--f-title);font-size:1.2rem;color:var(--purple-hi);margin-bottom:0.3rem}
+.ref-rule{font-size:0.8rem;line-height:1.5;color:var(--text)}
+.ref-example{font-family:var(--f-mono);font-size:0.72rem;color:var(--text-dim);margin-top:0.3rem}
+
+/* ═══ WIN SCREEN ═══ */
+#screen-win{background:radial-gradient(ellipse at center,#050d15 0%,var(--bg) 70%);text-align:center;padding:2rem;}
+.win-celebrate{font-size:clamp(3rem,10vw,6rem);animation:celebrate-bounce 0.6s var(--bounce) forwards;margin-bottom:0.5rem}
+@keyframes celebrate-bounce{0%{transform:scale(0);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.win-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.8rem;max-width:600px;margin:1.5rem auto;}
+.stat-card{padding:1rem;border:1px solid var(--border-hi);background:rgba(139,43,226,0.06);border-radius:4px;}
+.stat-num{font-family:var(--f-title);font-size:2rem;color:var(--teal)}
+.stat-label{font-family:var(--f-mono);font-size:0.65rem;color:var(--text-dim);letter-spacing:2px;margin-top:0.3rem}
+
+/* ═══ GAME OVER ═══ */
+#screen-gameover{background:radial-gradient(ellipse at center,#1a0308 0%,var(--bg) 70%);text-align:center;padding:2rem;}
+
+/* ═══ TEACHER BUTTON (fixed, bottom-right) ═══ */
+#teacher-btn{position:fixed;bottom:1.2rem;right:1.2rem;z-index:7000;width:42px;height:42px;border-radius:50%;background:rgba(13,10,30,0.9);border:1px solid var(--border-hi);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;opacity:0.4;transition:all 0.3s;box-shadow:0 0 10px rgba(0,0,0,0.5);}
+#teacher-btn:hover{opacity:1;border-color:var(--purple-hi);box-shadow:0 0 14px var(--purple-glow);}
+
+/* ═══ TEACHER MODAL ═══ */
+#modal-teacher{position:fixed;inset:0;z-index:8500;background:rgba(6,4,15,0.96);display:none;align-items:center;justify-content:center;padding:1rem;}
+#modal-teacher.show{display:flex;}
+.teacher-modal-box{width:min(900px,96vw);max-height:90vh;overflow-y:auto;background:var(--bg-panel);border:1px solid var(--border-hi);border-top:3px solid var(--purple-hi);border-radius:8px;padding:2rem;}
+.teacher-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.teacher-modal-close{font-family:var(--f-mono);font-size:0.8rem;color:var(--text-dim);background:none;border:1px solid var(--border-hi);border-radius:3px;padding:0.3rem 0.7rem;cursor:pointer;letter-spacing:2px;transition:all 0.2s;}
+.teacher-modal-close:hover{color:var(--red);border-color:var(--red);}
+.teacher-password-box{text-align:center;padding:2rem;}
+.teacher-pass-input{padding:0.7rem 1.2rem;background:rgba(0,0,0,0.5);border:1.5px solid var(--border-hi);border-radius:4px;color:var(--text);font-family:var(--f-mono);font-size:1.1rem;letter-spacing:4px;outline:none;width:200px;text-align:center;transition:all 0.2s;user-select:text;-webkit-user-select:text;}
+.teacher-pass-input:focus{border-color:var(--purple-hi);box-shadow:0 0 10px var(--purple-glow);}
+.teacher-pass-error{color:var(--red);font-family:var(--f-mono);font-size:0.75rem;letter-spacing:2px;margin-top:0.5rem;display:none;}
+
+/* Dashboard */
+.dashboard-section{margin-bottom:2rem;}
+.dashboard-title{font-family:var(--f-ui);font-size:1rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--purple-hi);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border);}
+.stats-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.8rem;margin-bottom:1.5rem;}
+.summary-card{padding:0.8rem;border:1px solid var(--border-hi);background:rgba(139,43,226,0.06);border-radius:4px;text-align:center;}
+.summary-num{font-family:var(--f-title);font-size:1.8rem;}
+.summary-lbl{font-family:var(--f-mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:2px;margin-top:0.2rem;}
+.results-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+.results-table th{font-family:var(--f-mono);font-size:0.65rem;letter-spacing:2px;color:var(--text-dim);text-align:left;padding:0.5rem 0.6rem;border-bottom:1px solid var(--border-hi);}
+.results-table td{padding:0.5rem 0.6rem;border-bottom:1px solid rgba(255,255,255,0.04);font-family:var(--f-mono);font-size:0.78rem;vertical-align:middle;}
+.results-table tr:hover td{background:rgba(139,43,226,0.05);}
+.result-badge{padding:0.2rem 0.5rem;border-radius:2px;font-size:0.65rem;letter-spacing:1px;border:1px solid;}
+.badge-win{color:var(--green);border-color:var(--green);background:rgba(57,255,118,0.08);}
+.badge-loss{color:var(--red);border-color:var(--red);background:rgba(255,63,108,0.08);}
+.badge-abort{color:var(--amber);border-color:var(--amber);background:rgba(255,184,0,0.08);}
+.tab-warn{color:var(--amber);}
+.no-data{text-align:center;padding:2rem;color:var(--text-dim);font-family:var(--f-mono);font-size:0.85rem;letter-spacing:2px;}
+.teacher-actions{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1rem;}
+.btn-danger{color:var(--red);border-color:var(--red);font-family:var(--f-mono);font-size:0.72rem;letter-spacing:1px;border:1px solid;background:none;padding:0.4rem 0.8rem;border-radius:3px;cursor:pointer;transition:all 0.2s;}
+.btn-danger:hover{background:rgba(255,63,108,0.1);}
+.btn-export{color:var(--teal);border-color:var(--teal);font-family:var(--f-mono);font-size:0.72rem;letter-spacing:1px;border:1px solid;background:none;padding:0.4rem 0.8rem;border-radius:3px;cursor:pointer;transition:all 0.2s;}
+.btn-export:hover{background:rgba(0,245,196,0.08);}
+
+/* Misc */
+.pulse-purple{animation:p-purple 2s ease-in-out infinite}
+@keyframes p-purple{0%,100%{box-shadow:0 0 16px var(--purple-glow)}50%{box-shadow:0 0 32px var(--purple-glow)}}
+.slide-in{animation:slide-in 0.4s var(--ease) forwards}
+@keyframes slide-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.flicker{animation:flicker 4s linear infinite}
+@keyframes flicker{0%,96%,100%{opacity:1}97%{opacity:0.7}98%{opacity:1}99%{opacity:0.5}}
+
+@media(max-width:680px){
+  .apartment-section{grid-template-columns:1fr;gap:0.8rem}
+  .door-visual{flex-direction:row;align-items:center}
+  .door-frame{width:90px;height:120px}
+  .door-number{font-size:1.2rem}
+  .hud{grid-template-columns:1fr 1fr;gap:0.5rem}
+  .hud-center{grid-column:1/-1;order:-1}
+  .vaccine-options{grid-template-columns:repeat(2,1fr)}
+  .players-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .logo-sigla{letter-spacing:8px}
+  .password-display{gap:0.35rem}
+  .password-choice{min-width:56px;font-size:0.95rem;padding:0.5rem 0.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- AMBIENT PARTICLES -->
+<div id="particles"></div>
+
+<!-- BUILDING BG -->
+<svg id="building-bg" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+  <defs><filter id="bf"><feGaussianBlur stdDeviation="1"/></filter></defs>
+  <rect x="380" y="80" width="440" height="320" fill="#07051a" stroke="#1e1840" stroke-width="1"/>
+  <g fill="#0d0a22" stroke="#1e1840" stroke-width="0.5">
+    <rect x="400" y="100" width="40" height="28" rx="1"/><rect x="454" y="100" width="40" height="28" rx="1"/>
+    <rect x="508" y="100" width="40" height="28" rx="1"/><rect x="562" y="100" width="40" height="28" rx="1"/>
+    <rect x="616" y="100" width="40" height="28" rx="1"/><rect x="670" y="100" width="40" height="28" rx="1"/>
+    <rect x="724" y="100" width="40" height="28" rx="1"/><rect x="778" y="100" width="40" height="28" rx="1"/>
+  </g>
+  <rect x="508" y="100" width="40" height="28" rx="1" fill="#200830" opacity="0.8"/>
+  <rect x="670" y="170" width="40" height="28" rx="1" fill="#1a0820" opacity="0.9"/>
+  <rect x="562" y="170" width="40" height="28" rx="1" fill="#3d0e6e"/>
+  <rect x="562" y="170" width="40" height="28" rx="1" fill="#8b2be2" opacity="0.4" filter="url(#bf)"/>
+  <rect x="320" y="390" width="560" height="10" fill="#0d0a22"/>
+  <rect x="200" y="160" width="180" height="240" fill="#05030e" stroke="#14102c" stroke-width="1"/>
+  <rect x="820" y="200" width="200" height="200" fill="#05030e" stroke="#14102c" stroke-width="1"/>
+  <line x1="600" y1="80" x2="600" y2="30" stroke="#1e1840" stroke-width="2"/>
+  <circle cx="600" cy="28" r="4" fill="#8b2be2" opacity="0.6"/>
+</svg>
+
+<!-- TEACHER BUTTON (always visible, subtle) -->
+<button id="teacher-btn" title="Acesso Restrito — Professor" onclick="openTeacherModal()">🔐</button>
+
+<!-- SECURITY TOAST -->
+<div id="security-toast">🚫 AÇÃO BLOQUEADA PELO SISTEMA A.R.C.A.N.E.</div>
+
+<!-- VIRUS ABORT OVERLAY -->
+<div id="overlay-virus">
+  <div class="virus-scan"></div>
+  <div class="virus-icon">☣️</div>
+  <div class="virus-title">⚠ VÍRUS DETECTADO ⚠</div>
+  <div class="virus-subtitle" id="virusMsg">
+    Mudança de aba detectada!<br>
+    O Devorador de Mentes invadiu sua mente pela abertura criada.<br>
+    <strong style="color:var(--red)">MISSÃO ABORTADA AUTOMATICAMENTE.</strong>
+  </div>
+  <div class="virus-timer" id="virusCountdown">3</div>
+</div>
+
+<!-- TRANSITION OVERLAY -->
+<div class="overlay" id="overlayTransition">
+  <div class="overlay-icon" id="overlayIcon">🔓</div>
+  <div class="overlay-title" id="overlayTitle" style="color:var(--teal)"></div>
+  <div class="overlay-sub" id="overlaySub"></div>
+</div>
+
+<!-- TEACHER MODAL -->
+<div id="modal-teacher">
+  <div class="teacher-modal-box">
+    <div class="teacher-modal-header">
+      <div>
+        <div style="font-family:var(--f-title);font-size:1.4rem;color:var(--purple-hi);letter-spacing:2px">📊 PAINEL DO PROFESSOR</div>
+        <div style="font-family:var(--f-mono);font-size:0.65rem;color:var(--text-dim);letter-spacing:3px;margin-top:3px">A.R.C.A.N.E. — CENTRAL DE CONTROLE</div>
+      </div>
+      <button class="teacher-modal-close" onclick="closeTeacherModal()">✕ FECHAR</button>
+    </div>
+
+    <!-- Password gate -->
+    <div id="teacher-gate">
+      <div class="teacher-password-box">
+        <div style="font-size:3rem;margin-bottom:1rem;">🔐</div>
+        <p style="font-family:var(--f-ui);font-size:1.1rem;font-weight:700;letter-spacing:2px;margin-bottom:0.3rem;">ACESSO RESTRITO</p>
+        <p style="font-family:var(--f-mono);font-size:0.75rem;color:var(--text-dim);letter-spacing:2px;margin-bottom:1.5rem;">INSIRA A SENHA DO PROFESSOR</p>
+        <div>
+          <input type="password" id="teacherPassInput" class="teacher-pass-input" placeholder="••••••••" maxlength="10" onkeydown="if(event.key==='Enter')checkTeacherPass()"/>
+        </div>
+        <div id="teacherPassError" class="teacher-pass-error">❌ SENHA INCORRETA — ACESSO NEGADO</div>
+        <div style="margin-top:1.2rem;">
+          <button class="btn btn-purple btn-md" onclick="checkTeacherPass()">🔓 ACESSAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard (hidden until auth) -->
+    <div id="teacher-dashboard" class="hidden">
+      <div class="dashboard-section">
+        <div class="dashboard-title">📈 RESUMO GERAL</div>
+        <div class="stats-summary" id="dashSummary"></div>
+      </div>
+      <div class="dashboard-section">
+        <div class="dashboard-title">🗂 REGISTROS DE EQUIPES</div>
+        <div id="dashTable"></div>
+        <div class="teacher-actions">
+          <button class="btn-export" onclick="exportCSV()">⬇ Exportar CSV</button>
+          <button class="btn-danger" onclick="clearAllData()">🗑 Limpar Todos os Dados</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════ SCREEN: SPLASH ══════ -->
+<section class="screen active" id="screen-splash">
+  <div class="splash-wrap">
+    <!-- Terminal -->
+    <div class="splash-terminal" id="splashTerminal">
+      <span class="term-line" id="tLine1"></span>
+      <span class="term-line" id="tLine2"></span>
+      <span class="term-line" id="tLine3"></span>
+      <span class="term-line" id="tLine4"></span>
+      <span class="term-cursor" id="tCursor"></span>
+    </div>
+    <!-- Logo -->
+    <div class="splash-logo" id="splashLogo">
+      <span class="splash-logo-sigla">A.R.C.A.N.E.</span>
+      <div class="splash-logo-fullname">Agência de Resolução de Casos Alienígenas e Numericamente Extraordinários</div>
+      <div class="splash-divider"></div>
+    </div>
+    <!-- Story lines -->
+    <div id="splashStory">
+      <p class="splash-story-line" id="sLine1"></p>
+      <p class="splash-story-line" id="sLine2"></p>
+      <p class="splash-story-line" id="sLine3"></p>
+    </div>
+    <!-- CTA -->
+    <div class="splash-cta" id="splashCta">
+      <div class="splash-cta-headline">🕵️ A AGÊNCIA ESTÁ RECRUTANDO AGENTES 🕵️</div>
+      <button class="btn btn-purple splash-enter-btn" onclick="endSplash()">
+        ⚡ ACEITAR O CHAMADO
+      </button>
+    </div>
+  </div>
+  <button class="splash-skip" onclick="endSplash()">PULAR INTRODUÇÃO ›</button>
+</section>
+
+<!-- ══════ SCREEN: INTRO ══════ -->
+<section class="screen" id="screen-intro">
+  <div style="position:relative;z-index:10;width:min(700px,96vw);text-align:center">
+    <div class="arcane-logo">
+      <div class="logo-sigla">A<span>.</span>R<span>.</span>C<span>.</span>A<span>.</span>N<span>.</span>E<span class="logo-dot"></span></div>
+      <div class="logo-fullname">Agência de Resolução de Casos Alienígenas e Numericamente Extraordinários</div>
+    </div>
+    <div class="alien-illustration">👾</div>
+    <h1 class="title-xl glow-red" style="color:var(--red);margin-bottom:0.4rem">DEVORADOR DE MENTES</h1>
+    <p class="label" style="color:var(--red);letter-spacing:4px;margin-bottom:1.2rem">ALERTA MÁXIMO — CASO #DM-2047</p>
+    <div class="rb-wrap">
+      <p class="rb-section-label">📍 Mapa da Missão — Edifício Numérica</p>
+      <div style="position:relative;margin-top:34px;">
+        <div class="rb-antenna-wrap">
+          <div class="rb-antenna-ball"></div>
+          <div class="rb-antenna-pole"></div>
+        </div>
+        <div class="rb-building">
+          <div class="rb-rooftop">
+            <span class="rb-roof-title">◈ EDIFÍCIO NUMÉRICA ◈</span>
+            <span class="rb-roof-sub">6 ANDARES</span>
+          </div>
+          <div class="rb-floor rb-boss-floor">
+            <div class="rb-wall">601</div>
+            <div class="rb-face">
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+              <div class="rb-info">
+                <span class="rb-apt-num">601</span>
+                <span class="rb-monster-e" style="animation:alien-float 2s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 0 8px var(--purple-hi))">👾</span>
+                <div class="rb-criteria-info">
+                  <span class="rb-div-badges">÷2 · ÷3 · ÷5</span>
+                  <span class="rb-boss-badge-pill">☠ BOSS</span>
+                </div>
+              </div>
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+            </div>
+            <div class="rb-wall">601</div>
+          </div>
+          <div class="rb-floor rb-f5">
+            <div class="rb-wall">505</div>
+            <div class="rb-face">
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+              <div class="rb-info">
+                <span class="rb-apt-num">505</span>
+                <span class="rb-monster-e">👁️</span>
+                <div class="rb-criteria-info"><span class="rb-div-badges">÷2 · ÷9</span><span class="rb-div-name">DOIS CRITÉRIOS</span></div>
+              </div>
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+            </div>
+            <div class="rb-wall">505</div>
+          </div>
+          <div class="rb-floor rb-f4">
+            <div class="rb-wall">404</div>
+            <div class="rb-face">
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+              <div class="rb-info">
+                <span class="rb-apt-num">404</span>
+                <span class="rb-monster-e">🦑</span>
+                <div class="rb-criteria-info"><span class="rb-div-badges">÷6</span><span class="rb-div-name">÷2 E ÷3</span></div>
+              </div>
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+            </div>
+            <div class="rb-wall">404</div>
+          </div>
+          <div class="rb-floor rb-f3">
+            <div class="rb-wall">303</div>
+            <div class="rb-face">
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+              <div class="rb-info">
+                <span class="rb-apt-num">303</span>
+                <span class="rb-monster-e">🫀</span>
+                <div class="rb-criteria-info"><span class="rb-div-badges">÷4 · ÷9</span><span class="rb-div-name">DÍGITOS FINAIS</span></div>
+              </div>
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+            </div>
+            <div class="rb-wall">303</div>
+          </div>
+          <div class="rb-floor rb-f2">
+            <div class="rb-wall">202</div>
+            <div class="rb-face">
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+              <div class="rb-info">
+                <span class="rb-apt-num">202</span>
+                <span class="rb-monster-e">🧠</span>
+                <div class="rb-criteria-info"><span class="rb-div-badges">÷3 · ÷10</span><span class="rb-div-name">SOMA DOS DÍGITOS</span></div>
+              </div>
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+            </div>
+            <div class="rb-wall">202</div>
+          </div>
+          <div class="rb-floor rb-f1">
+            <div class="rb-wall">101</div>
+            <div class="rb-face">
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+              <div class="rb-info">
+                <span class="rb-apt-num">101</span>
+                <span class="rb-monster-e">🦠</span>
+                <div class="rb-criteria-info"><span class="rb-div-badges">÷2 · ÷5</span><span class="rb-div-name">DÍGITO FINAL</span></div>
+              </div>
+              <div class="rb-win-col"><div class="rb-window"></div><div class="rb-window"></div></div>
+            </div>
+            <div class="rb-wall">101</div>
+          </div>
+          <div class="rb-entrance">
+            <div class="rb-entrance-wall"></div>
+            <div class="rb-entrance-face">
+              <div class="rb-door"></div>
+              <span class="rb-entrance-text">🚪 ENTRADA</span>
+              <div class="rb-door"></div>
+            </div>
+            <div class="rb-entrance-wall"></div>
+          </div>
+        </div>
+        <div class="rb-agents-bar">
+          <span>🕵️</span>
+          <span class="rb-agents-label">VOCÊS COMEÇAM AQUI</span>
+          <span>🕵️</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission-dossier panel">
+      <div class="challenge-panel-inner">
+        <span class="dossier-stamp">⬥ CONFIDENCIAL ⬥</span>
+        <p class="dossier-text">
+          Agentes, um alienígena <strong>Devorador de Mentes</strong> está infiltrado no
+          <strong>Edifício Numérica</strong>. A criatura se move de apartamento em apartamento,
+          apagando a memória dos moradores com sua <em>aura mental</em>.<br><br>
+          Sua missão: <strong>avançar pelos 6 apartamentos</strong>, quebrar a senha numérica
+          de cada porta usando <strong>critérios de divisibilidade</strong> e, ao encontrar o
+          monstro, aplicar a <strong>dose certa de Vacina Mnemônica X-7</strong> para neutralizá-lo.<br><br>
+          Você tem <strong>3 vidas</strong>. <span style="color:var(--red)">Não mude de aba e não tente copiar respostas</span> — o sistema detecta tudo.
+        </p>
+        <div class="objective-tags">
+          <span class="tag tag-purple">📐 Divisibilidade</span>
+          <span class="tag tag-teal">🔬 6 Apartamentos</span>
+          <span class="tag tag-red">👾 Boss Final: Apt 601</span>
+        </div>
+      </div>
+    </div>
+    <div class="intro-actions">
+      <button class="btn btn-purple btn-xl" id="btnStartGame"><span>🕵️</span> ACEITAR MISSÃO</button>
+    </div>
+    <p class="label" style="margin-top:1.5rem;color:var(--text-ghost)">6º ANO · MATEMÁTICA · CRITÉRIOS DE DIVISIBILIDADE</p>
+  </div>
+</section>
+
+<!-- ══════ SCREEN: REGISTER ══════ -->
+<section class="screen" id="screen-register">
+  <div class="register-container" style="position:relative;z-index:10;">
+    <div class="register-header">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem;">🕵️‍♂️</div>
+      <h2 class="title-lg glow-teal" style="color:var(--teal)">CADASTRO DE EQUIPE</h2>
+      <p class="label" style="margin-top:0.4rem;">IDENTIFIQUE SUA EQUIPE PARA INICIAR A MISSÃO</p>
+    </div>
+    <div class="register-panel">
+      <div class="field-group">
+        <label class="field-label">🏷 Nome da Equipe *</label>
+        <input type="text" id="teamNameInput" class="field-input" placeholder="Ex: Agentes Numéricos" maxlength="40" oninput="updateTeamPreview()"/>
+      </div>
+      <hr class="register-divider"/>
+      <div style="margin-bottom:0.6rem;">
+        <label class="field-label">👥 Membros da Equipe (1 a 4 alunos)</label>
+      </div>
+      <div class="players-grid">
+        <div class="field-group" style="margin:0;">
+          <label class="field-label" style="font-size:0.65rem;">Agente 1 *</label>
+          <input type="text" id="player1" class="field-input" placeholder="Nome do aluno 1" maxlength="30" oninput="updateTeamPreview()"/>
+        </div>
+        <div class="field-group" style="margin:0;">
+          <label class="field-label" style="font-size:0.65rem;">Agente 2</label>
+          <input type="text" id="player2" class="field-input" placeholder="Nome do aluno 2 (opcional)" maxlength="30"/>
+        </div>
+        <div class="field-group" style="margin:0;">
+          <label class="field-label" style="font-size:0.65rem;">Agente 3</label>
+          <input type="text" id="player3" class="field-input" placeholder="Nome do aluno 3 (opcional)" maxlength="30"/>
+        </div>
+        <div class="field-group" style="margin:0;">
+          <label class="field-label" style="font-size:0.65rem;">Agente 4</label>
+          <input type="text" id="player4" class="field-input" placeholder="Nome do aluno 4 (opcional)" maxlength="30"/>
+        </div>
+      </div>
+      <hr class="register-divider"/>
+      <div id="teamPreviewBox" class="team-preview"></div>
+      <div class="register-warning">
+        <span>⚠ ATENÇÃO:</span> Durante a missão, <span>mudar de aba</span> ou tentar <span>copiar/colar</span>
+        ativará o protocolo de segurança e sua missão será <span>ABORTADA</span> automaticamente.
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;">
+        <button class="btn btn-teal btn-lg" onclick="confirmRegistration()">🚀 INICIAR MISSÃO</button>
+        <button class="btn btn-ghost btn-md" onclick="showScreen('screen-intro')">← VOLTAR</button>
+      </div>
+      <div id="registerError" style="color:var(--red);font-family:var(--f-mono);font-size:0.75rem;letter-spacing:2px;margin-top:0.8rem;display:none;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SCREEN: GAME ══════ -->
+<section class="screen" id="screen-game">
+  <div class="hud" id="gameHud">
+    <div class="hud-agent">
+      <span class="hud-agent-name">A.R.C.A.N.E.</span>
+      <span class="hud-agent-label">▸ STATUS ATIVO</span>
+      <span class="hud-team-name" id="hudTeamName">EQUIPE</span>
+    </div>
+    <div class="hud-center">
+      <div class="hud-floor" id="hudFloor">APARTAMENTO 101</div>
+      <div class="hud-floor-sub" id="hudFloorSub">FASE 1 DE 6</div>
+    </div>
+    <div>
+      <div class="hud-lives" id="hudLives">
+        <span class="life-icon">❤️</span><span class="life-icon">❤️</span><span class="life-icon">❤️</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="building-map-section">
+    <span class="building-map-label">▸ MAPA DO EDIFÍCIO NUMÉRICA</span>
+    <svg class="building-map-svg" id="buildingMiniMap" viewBox="0 0 840 60"></svg>
+  </div>
+
+  <div class="reference-card">
+    <button class="ref-toggle" id="refToggle">
+      <span>📖 MANUAL DO AGENTE — Critérios de Divisibilidade</span>
+      <span id="refArrow">▼</span>
+    </button>
+    <div class="ref-body hidden" id="refBody">
+      <div class="ref-item"><div class="ref-num">÷ 2</div><div class="ref-rule">Último dígito par: 0, 2, 4, 6 ou 8.</div><div class="ref-example">134 → 4 (par) ✅</div></div>
+      <div class="ref-item"><div class="ref-num">÷ 3</div><div class="ref-rule">Soma dos dígitos divisível por 3.</div><div class="ref-example">123 → 1+2+3=6 → 6÷3=2 ✅</div></div>
+      <div class="ref-item"><div class="ref-num">÷ 4</div><div class="ref-rule">Dois últimos dígitos divisíveis por 4.</div><div class="ref-example">312 → 12÷4=3 ✅</div></div>
+      <div class="ref-item"><div class="ref-num">÷ 5</div><div class="ref-rule">Último dígito é 0 ou 5.</div><div class="ref-example">135 → 5 ✅</div></div>
+      <div class="ref-item"><div class="ref-num">÷ 6</div><div class="ref-rule">Divisível por 2 E por 3.</div><div class="ref-example">126 → par + soma 9 ✅</div></div>
+      <div class="ref-item"><div class="ref-num">÷ 9</div><div class="ref-rule">Soma dos dígitos divisível por 9.</div><div class="ref-example">351 → 3+5+1=9 ✅</div></div>
+      <div class="ref-item"><div class="ref-num">÷ 10</div><div class="ref-rule">Último dígito é 0.</div><div class="ref-example">230 → 0 ✅</div></div>
+    </div>
+  </div>
+
+  <div class="apartment-section" id="apartmentSection">
+    <div class="door-visual">
+      <div class="door-frame" id="doorFrame">
+        <span class="door-number" id="doorNumber">101</span>
+        <span class="door-lock" id="doorLockIcon">🔒</span>
+        <div class="door-keypad">
+          <div class="door-keypad-label">SENHA</div>
+          <div class="door-keypad-display" id="doorKeypadDisplay">_ _ _ _</div>
+        </div>
+      </div>
+      <span class="door-apt-label" id="doorAptLabel">APT 101</span>
+    </div>
+    <div class="challenge-area" id="challengeArea"></div>
+  </div>
+</section>
+
+<!-- ══════ SCREEN: MISSION 1 COMPLETE ══════ -->
+<section class="screen" id="screen-m1-complete">
+  <div class="m1c-wrap">
+    <span class="m1c-stars">🏅</span>
+    <h2 class="m1c-title">PARABÉNS, AGENTES!</h2>
+    <p class="m1c-sub">MISSÃO 1 CONCLUÍDA — CASO #DM-2047 ENCERRADO</p>
+    <div class="m1c-story" id="m1cStory">
+      O <strong>Devorador de Mentes</strong> foi neutralizado e o Edifício Numérica está seguro novamente.<br><br>
+      O desempenho de vocês chamou a atenção dos diretores da <strong>A.R.C.A.N.E.</strong> 
+      Sua equipe demonstrou raciocínio matemático preciso e trabalho em equipe exemplar.<br><br>
+      <em>Com base no desempenho registrado, vocês foram convocados para resolver um segundo caso de mistério...</em>
+    </div>
+    <div class="win-stats-grid" id="m1cStats"></div>
+    <div style="margin-top:1.2rem;">
+      <p class="m1c-perf-label">CLASSIFICAÇÃO DA EQUIPE</p>
+      <div class="m1c-badge" id="m1cBadge">— — —</div>
+    </div>
+    <div class="m1c-classify" id="m1cClassify">AGUARDANDO AVALIAÇÃO...</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;">
+      <button class="btn btn-purple btn-lg" onclick="showScreen('screen-m2-intro')">👻 ACEITAR SEGUNDO CASO</button>
+      <button class="btn btn-ghost btn-md" onclick="showScreen('screen-intro')">🏠 MENU INICIAL</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SCREEN: MISSION 2 INTRO ══════ -->
+<section class="screen" id="screen-m2-intro">
+  <div class="m2i-wrap">
+    <span class="m2i-case-tag">⬥ CASO #FS-1987 — CLASSIFICADO ⬥</span>
+    <span class="m2i-icon">👻</span>
+    <h2 class="m2i-title">O FANTASMA DO HOSPITAL</h2>
+    <p class="m2i-sub">MISSÃO 2 · MÚLTIPLOS · DIVISORES · NÚMEROS PRIMOS</p>
+    <div class="m2i-dossier">
+      <strong>Local:</strong> Hospital São Numeraldo — desativado desde 1987.<br><br>
+      Nos últimos meses, relatos assustadores começaram a surgir: pessoas que visitaram o local descreveram luzes que piscam sozinhas, sombras que se movem pelos corredores e sons inexplicáveis vindos das alas abandonadas.<br><br>
+      Após análise dos registros, a <strong>A.R.C.A.N.E.</strong> confirmou: há um <em>espectro matemático</em> assombrando o hospital. O Fantasma percorre as alas usando padrões numéricos para bloquear as portas e impedir que alguém o encontre.<br><br>
+      Sua missão: percorrer as <strong>6 alas do hospital</strong>, resolver os enigmas de <em>múltiplos, divisores e números primos</em> para abrir cada porta, e ao final <strong>aprisionar o Fantasma na Cápsula Espectral</strong> antes que ele escape para sempre.
+    </div>
+    <div class="hosp-wrap">
+      <p class="hosp-label">📍 Mapa do Hospital São Numeraldo</p>
+      <div class="hosp-plan">
+        <div class="hosp-nameplate">
+          <span class="hosp-nameplate-title">◈ HOSPITAL SÃO NUMERALDO ◈</span>
+          <span class="hosp-nameplate-sub">6 ALAS</span>
+        </div>
+        <!-- BOSS -->
+        <div class="hosp-boss-room">
+          <span class="hosp-boss-ghost">👻</span>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <span class="hr-num">CTR.</span>
+              <div><span class="hr-name">CENTRO CIRÚRGICO</span><span class="hosp-boss-badge">☠ BOSS — FANTASMA AQUI</span></div>
+            </div>
+            <span class="hr-topic" style="font-family:var(--f-mono);font-size:0.52rem;color:#6a3aaa;">MDC · DIVISORES COMUNS</span>
+          </div>
+        </div>
+        <!-- Corridor -->
+        <div class="hosp-corridor"><span>— CORREDOR NORTE —</span></div>
+        <!-- UTI + Radiologia -->
+        <div class="hosp-pair">
+          <div class="hosp-room hr-e">
+            <span class="hosp-room-icon">🌫️</span>
+            <div class="hosp-room-info">
+              <div class="hosp-room-ala">ALA E</div>
+              <div class="hosp-room-name">UTI</div>
+              <div class="hosp-room-topic">MMC</div>
+            </div>
+          </div>
+          <div class="hosp-room hr-d">
+            <span class="hosp-room-icon">💀</span>
+            <div class="hosp-room-info">
+              <div class="hosp-room-ala">ALA D</div>
+              <div class="hosp-room-name">RADIOLOGIA</div>
+              <div class="hosp-room-topic">FATORES PRIMOS</div>
+            </div>
+          </div>
+        </div>
+        <!-- Corridor -->
+        <div class="hosp-corridor"><span>— CORREDOR CENTRAL —</span></div>
+        <!-- Lab + Arquivo -->
+        <div class="hosp-pair">
+          <div class="hosp-room hr-c">
+            <span class="hosp-room-icon">🕯️</span>
+            <div class="hosp-room-info">
+              <div class="hosp-room-ala">ALA C</div>
+              <div class="hosp-room-name">LABORATÓRIO</div>
+              <div class="hosp-room-topic">NÚMEROS PRIMOS</div>
+            </div>
+          </div>
+          <div class="hosp-room hr-b">
+            <span class="hosp-room-icon">🫥</span>
+            <div class="hosp-room-info">
+              <div class="hosp-room-ala">ALA B</div>
+              <div class="hosp-room-name">ARQUIVO</div>
+              <div class="hosp-room-topic">DIVISORES</div>
+            </div>
+          </div>
+        </div>
+        <!-- Corridor -->
+        <div class="hosp-corridor"><span>— CORREDOR SUL —</span></div>
+        <!-- Reception full width -->
+        <div class="hosp-reception">
+          <span style="font-size:1.1rem;">👻</span>
+          <div>
+            <div style="display:flex;gap:0.6rem;align-items:center;">
+              <span class="hr-num">ALA A</span>
+              <span class="hr-name">RECEPÇÃO</span>
+            </div>
+            <span class="hr-topic">MÚLTIPLOS</span>
+          </div>
+        </div>
+        <!-- Entrance -->
+        <div class="hosp-entrance">
+          <div class="hosp-entrance-door"></div>
+          <span class="hosp-entrance-label">🚪 ENTRADA PRINCIPAL</span>
+          <div class="hosp-entrance-door"></div>
+        </div>
+      </div>
+      <div class="hosp-agents">
+        <span>🕵️</span><span class="hosp-agents-label">VOCÊS COMEÇAM AQUI</span><span>🕵️</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
+      <button class="btn btn-purple btn-xl" onclick="startMission2()">👻 ENTRAR NO HOSPITAL</button>
+      <button class="btn btn-ghost btn-md" onclick="showScreen('screen-m1-complete')">← VOLTAR</button>
+    </div>
+    <p class="label" style="margin-top:1.2rem;color:var(--text-ghost)">6º ANO · MATEMÁTICA · MÚLTIPLOS E DIVISORES · NÚMEROS PRIMOS</p>
+  </div>
+</section>
+
+<!-- ══════ SCREEN: WIN ══════ -->
+<section class="screen" id="screen-win">
+  <div style="position:relative;z-index:10;width:min(620px,96vw);text-align:center">
+    <div class="win-celebrate">🏆</div>
+    <h2 class="title-xl glow-teal" style="color:var(--teal);margin-bottom:0.4rem">MISSÃO CUMPRIDA!</h2>
+    <p class="label" style="color:var(--teal);letter-spacing:4px;margin-bottom:0.5rem">O DEVORADOR DE MENTES FOI NEUTRALIZADO</p>
+    <p style="font-size:0.9rem;color:var(--text);margin-bottom:1.5rem;line-height:1.7">Parabéns! Você atravessou todos os 6 apartamentos e aplicou a dose correta da Vacina Mnemônica X-7!</p>
+    <div class="win-stats-grid" id="winStatsGrid"></div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem">
+      <button class="btn btn-teal btn-lg" id="btnRestart">↺ NOVA MISSÃO</button>
+      <button class="btn btn-ghost btn-md" onclick="showScreen('screen-intro')">🏠 MENU INICIAL</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SCREEN: GAME OVER ══════ -->
+<section class="screen" id="screen-gameover">
+  <div style="position:relative;z-index:10;width:min(560px,96vw);text-align:center">
+    <div style="font-size:5rem;animation:alien-rage 0.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 30px var(--red));display:block;margin-bottom:0.8rem">👾</div>
+    <h2 class="title-xl glow-red" style="color:var(--red);margin-bottom:0.4rem" id="gameoverTitle">MENTES APAGADAS!</h2>
+    <p class="label" style="color:var(--red);letter-spacing:4px;margin-bottom:1rem" id="gameoverSubtitle">MISSÃO FRACASSADA</p>
+    <p id="gameoverDesc" style="font-size:0.9rem;color:var(--text);margin-bottom:1.5rem;line-height:1.7">O Devorador de Mentes foi mais rápido. Revise os critérios de divisibilidade e tente novamente!</p>
+    <div id="gameoverMsg" style="font-family:var(--f-mono);font-size:0.85rem;color:var(--text-dim);margin-bottom:1.5rem;padding:1rem;border:1px solid var(--border-hi);border-radius:4px;text-align:left;line-height:1.8"></div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+      <button class="btn btn-red btn-lg" id="btnRestartGO">↺ TENTAR NOVAMENTE</button>
+      <button class="btn btn-ghost btn-md" onclick="showScreen('screen-intro')">🏠 MENU INICIAL</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ═══════════════════════════════════════════════
+   PARTICLES
+═══════════════════════════════════════════════ */
+(function spawnParticles(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');p.className='particle';
+    const size=2+Math.random()*5;
+    const col=['#8b2be2','#b44dff','#00f5c4','#ff3f6c'][Math.floor(Math.random()*4)];
+    p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${col};box-shadow:0 0 ${size*2}px ${col};animation-duration:${8+Math.random()*14}s;animation-delay:${Math.random()*10}s;`;
+    c.appendChild(p);
+  }
+})();
+
+/* ═══════════════════════════════════════════════
+   AUDIO
+═══════════════════════════════════════════════ */
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function resumeAC(){if(AC.state==='suspended')AC.resume();}
+
+/* ── Master gain so boss music can fade ── */
+const masterGain=AC.createGain();
+masterGain.gain.value=1;
+masterGain.connect(AC.destination);
+
+function tone(freq,type,dur,vol=0.12,start=0,target=masterGain){
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.connect(g);g.connect(target);
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,AC.currentTime+start);
+  g.gain.linearRampToValueAtTime(vol,AC.currentTime+start+0.01);
+  g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+start+dur);
+  o.start(AC.currentTime+start);o.stop(AC.currentTime+start+dur+0.1);
+}
+function playUnlock(){[0,0.1,0.22].forEach((t,i)=>tone([440,554,659][i],'sine',0.3,0.12,t));}
+function playWrong(){tone(180,'sawtooth',0.35,0.18);tone(140,'sawtooth',0.5,0.12,0.1);}
+function playVaccine(){[0,0.15,0.3,0.5,0.7].forEach((t,i)=>tone([523,659,784,1047,1318][i],'sine',0.35,0.13,t));}
+function playAlien(){[0,0.1,0.2].forEach(t=>tone(80+Math.random()*40,'sawtooth',0.4,0.15,t));}
+function playSuccess(){[0,0.12,0.25,0.4,0.55,0.72].forEach((t,i)=>tone([523,659,784,1047,1319,1568][i],'sine',0.4,0.14,t));}
+function playVirus(){tone(200,'sawtooth',0.8,0.2);tone(100,'sawtooth',1.2,0.15,0.3);}
+
+/* ── Typing click: tiny filtered noise burst ── */
+function playTypeClick(){
+  if(AC.state==='suspended')return;
+  const buf=AC.createBuffer(1,AC.sampleRate*0.02,AC.sampleRate);
+  const data=buf.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+  const src=AC.createBufferSource();
+  src.buffer=buf;
+  const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=2800+Math.random()*400;f.Q.value=0.8;
+  const g=AC.createGain();g.gain.value=0.055;
+  src.connect(f);f.connect(g);g.connect(masterGain);
+  src.start();src.stop(AC.currentTime+0.025);
+}
+
+/* ── Radio static burst ── */
+function playRadioStatic(duration=0.9){
+  if(AC.state==='suspended')return;
+  const len=Math.ceil(AC.sampleRate*duration);
+  const buf=AC.createBuffer(1,len,AC.sampleRate);
+  const data=buf.getChannelData(0);
+  for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*0.6;
+  const src=AC.createBufferSource();src.buffer=buf;
+  const bpf=AC.createBiquadFilter();bpf.type='bandpass';bpf.frequency.value=1200;bpf.Q.value=0.5;
+  const g=AC.createGain();
+  g.gain.setValueAtTime(0.18,AC.currentTime);
+  g.gain.linearRampToValueAtTime(0.04,AC.currentTime+duration*0.7);
+  g.gain.linearRampToValueAtTime(0,AC.currentTime+duration);
+  src.connect(bpf);bpf.connect(g);g.connect(masterGain);
+  src.start();src.stop(AC.currentTime+duration+0.05);
+}
+
+/* ── Radio beep (line complete) ── */
+function playRadioBeep(){
+  tone(880,'sine',0.08,0.1);
+  setTimeout(()=>tone(1100,'sine',0.06,0.08),90);
+}
+
+/* ══════════════════════════════════════════
+   BOSS MUSIC ENGINE
+══════════════════════════════════════════ */
+const BossMusic={
+  running:false,
+  nodes:[],
+  intervalId:null,
+  beat:0,
+
+  _note(freq,type,dur,vol,when){
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.connect(g);g.connect(this.busGain);
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(0,when);
+    g.gain.linearRampToValueAtTime(vol,when+0.01);
+    g.gain.exponentialRampToValueAtTime(0.001,when+dur);
+    o.start(when);o.stop(when+dur+0.05);
+    this.nodes.push(o,g);
+  },
+
+  _kick(when){
+    // Low boom
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.connect(g);g.connect(this.busGain);
+    o.type='sine';
+    o.frequency.setValueAtTime(180,when);
+    o.frequency.exponentialRampToValueAtTime(40,when+0.18);
+    g.gain.setValueAtTime(0,when);
+    g.gain.linearRampToValueAtTime(0.55,when+0.005);
+    g.gain.exponentialRampToValueAtTime(0.001,when+0.22);
+    o.start(when);o.stop(when+0.25);
+    this.nodes.push(o,g);
+  },
+
+  _snare(when){
+    const buf=AC.createBuffer(1,Math.ceil(AC.sampleRate*0.12),AC.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)*0.9;
+    const src=AC.createBufferSource();src.buffer=buf;
+    const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;
+    const g=AC.createGain();g.gain.value=0.22;
+    src.connect(hp);hp.connect(g);g.connect(this.busGain);
+    src.start(when);src.stop(when+0.14);
+    this.nodes.push(src,g,hp);
+  },
+
+  _hat(when,vol=0.08){
+    const buf=AC.createBuffer(1,Math.ceil(AC.sampleRate*0.04),AC.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+    const src=AC.createBufferSource();src.buffer=buf;
+    const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;
+    const g=AC.createGain();g.gain.value=vol;
+    src.connect(hp);hp.connect(g);g.connect(this.busGain);
+    src.start(when);src.stop(when+0.05);
+    this.nodes.push(src,g,hp);
+  },
+
+  _scheduleBeat(){
+    if(!this.running)return;
+    const bpm=148;
+    const step=60/bpm/2; // 8th note
+    const now=AC.currentTime;
+    const b=this.beat%16;
+
+    // Kick pattern: 0, 4, 8, 12  +  6
+    if([0,4,8,12,6].includes(b))          this._kick(now);
+    // Snare: 4, 12
+    if([4,12].includes(b))                this._snare(now);
+    // Hi-hat every step, accented on even
+    this._hat(now, b%2===0?0.09:0.05);
+
+    // Bass line (sawtooth, low)
+    const bassNotes=[55,55,58,55, 52,55,55,58, 55,55,58,55, 52,49,52,55];
+    this._note(bassNotes[b],'sawtooth',step*0.8,0.18,now);
+
+    // Tension lead on some beats
+    const leadPattern=[0,0,0,1, 0,0,1,0, 0,0,0,1, 0,1,0,0];
+    if(leadPattern[b]){
+      const leadNotes=[220,233,220,196];
+      this._note(leadNotes[Math.floor(b/4)],'square',step*1.4,0.08,now);
+    }
+
+    // Eerie pad every 8 beats
+    if(b===0||b===8){
+      this._note(b===0?110:98,'sine',step*7,0.06,now);
+    }
+
+    this.beat++;
+    // Trim old nodes every 32 beats
+    if(this.beat%32===0)this.nodes=this.nodes.filter(n=>{try{n.disconnect();}catch(e){}return false;});
+
+    const bpm_step=step*1000;
+    this.intervalId=setTimeout(()=>this._scheduleBeat(),bpm_step-10);
+  },
+
+  start(){
+    if(this.running)return;
+    resumeAC();
+    this.running=true;
+    this.beat=0;
+    this.busGain=AC.createGain();
+    this.busGain.gain.setValueAtTime(0,AC.currentTime);
+    this.busGain.gain.linearRampToValueAtTime(0.85,AC.currentTime+2.5);
+    this.busGain.connect(masterGain);
+    this._scheduleBeat();
+  },
+
+  stop(){
+    if(!this.running)return;
+    this.running=false;
+    clearTimeout(this.intervalId);
+    if(this.busGain){
+      this.busGain.gain.setValueAtTime(this.busGain.gain.value,AC.currentTime);
+      this.busGain.gain.linearRampToValueAtTime(0,AC.currentTime+1.5);
+      setTimeout(()=>{try{this.busGain.disconnect();}catch(e){}this.nodes=[];},1700);
+    }
+  }
+};
+
+/* ═══════════════════════════════════════════════
+   SECURITY MEASURES
+═══════════════════════════════════════════════ */
+function isGameActive(){return document.getElementById('screen-game').classList.contains('active');}
+
+function showSecurityToast(msg){
+  const t=document.getElementById('security-toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Block copy/paste/cut
+document.addEventListener('copy',e=>{
+  e.preventDefault();
+  if(isGameActive())showSecurityToast('🚫 CÓPIA BLOQUEADA PELO SISTEMA A.R.C.A.N.E.');
+});
+document.addEventListener('paste',e=>{ e.preventDefault(); if(isGameActive())showSecurityToast('🚫 COLAR BLOQUEADO PELO SISTEMA A.R.C.A.N.E.'); });
+document.addEventListener('cut',e=>{ e.preventDefault(); if(isGameActive())showSecurityToast('🚫 RECORTAR BLOQUEADO PELO SISTEMA A.R.C.A.N.E.'); });
+document.addEventListener('contextmenu',e=>{ if(isGameActive()){e.preventDefault();showSecurityToast('🚫 MENU DE CONTEXTO BLOQUEADO');} });
+document.addEventListener('keydown',e=>{
+  if(isGameActive()){
+    // Block Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+U, F12, Ctrl+Shift+I
+    const blocked=(e.ctrlKey&&['c','v','x','u','a'].includes(e.key.toLowerCase()))||
+      e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()));
+    if(blocked){e.preventDefault();showSecurityToast('🚫 ATALHO BLOQUEADO PELO SISTEMA A.R.C.A.N.E.');}
+  }
+});
+
+// Tab switch detection
+let virusTriggered=false;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&isGameActive()&&!virusTriggered){
+    virusTriggered=true;
+    State.tabSwitches=(State.tabSwitches||0)+1;
+    triggerVirusAbort();
+  }
+});
+
+function triggerVirusAbort(){
+  resumeAC();playVirus();
+  const ov=document.getElementById('overlay-virus');
+  ov.classList.add('show');
+  let countdown=3;
+  const timer=document.getElementById('virusCountdown');
+  timer.textContent=countdown;
+  const iv=setInterval(()=>{
+    countdown--;
+    timer.textContent=countdown;
+    if(countdown<=0){
+      clearInterval(iv);
+      ov.classList.remove('show');
+      virusTriggered=false;
+      abortMission();
+    }
+  },1000);
+}
+
+function abortMission(){
+  const apt=APARTMENTS[State.apartmentIdx];
+  State.wrongAttempts.push({apt:'—',phase:'mudança de aba',tried:'aba externa',correct:'permanecer na missão'});
+  saveResult('aborted');
+  document.getElementById('gameoverTitle').textContent='VÍRUS INSTALADO!';
+  document.getElementById('gameoverSubtitle').textContent='MISSÃO ABORTADA — TROCA DE ABA DETECTADA';
+  document.getElementById('gameoverDesc').textContent='Você abandonou a missão e o Devorador de Mentes instalou um vírus mental. O sistema registrou esta ocorrência!';
+  let wrongList=State.wrongAttempts.map(w=>`• Apt ${w.apt} (${w.phase}): você tentou "${w.tried}" — correto: ${w.correct}`).join('\n');
+  document.getElementById('gameoverMsg').innerHTML=`<span style="color:var(--red);letter-spacing:2px;font-size:0.7rem">⚠ INCIDENTE REGISTRADO:</span><br>${wrongList.replace(/\n/g,'<br>')}`;
+  showScreen('screen-gameover');
+}
+
+/* ═══════════════════════════════════════════════
+   GAME DATA — MISSION 1
+═══════════════════════════════════════════════ */
+const MISSION1_ROOMS=[
+  // ══════════════════════════════════════════
+  // APT 101 · NÍVEL 1 · ÷2 senha / ÷5 vacina
+  // ══════════════════════════════════════════
+  {
+    id:0,number:'101',floor:'APARTAMENTO 101',floorSub:'FASE 1 DE 6 · TÉRREO',
+    difficulty:1,diffLabel:'NÍVEL 1 — INICIANTE',diffClass:'diff-1',alien:'🦠',
+    passwordPhase:{
+      scenario:`Os sensores do Apt 101 registraram que a criatura só deixa rastros em <strong>códigos pares</strong>. O sistema de entrada aceita apenas números <strong>divisíveis por 2</strong>. Analise a lista e selecione todos os códigos de acesso válidos!`,
+      hint:`÷2: último dígito é par → 0, 2, 4, 6 ou 8.`,
+      question:'Quais códigos são divisíveis por 2? Selecione todos.',
+      choices:[
+        {value:238,correct:true},   // último 8 ✅
+        {value:175,correct:false},  // último 5 ✗
+        {value:564,correct:true},   // último 4 ✅
+        {value:403,correct:false},  // último 3 ✗
+        {value:80, correct:true},   // último 0 ✅
+        {value:991,correct:false},  // último 1 ✗
+      ],
+      correctKey:[238,564,80],mode:'multi',
+      successMsg:'🔓 Acesso liberado! 238, 564 e 80 — últimos dígitos 8, 4 e 0, todos pares!'
+    },
+    vaccinePhase:{
+      scenario:`A forma larval do Devorador está aqui! O Composto X-7 só reage quando a dose é <strong>divisível por 5</strong> — o agente químico precisa de múltiplos de 5 para se ativar. Uma dose errada vai <em>acelerar a mutação</em> da criatura!`,
+      hint:`÷5: último dígito deve ser 0 ou 5.`,
+      options:[
+        {ml:185,correct:true},   // último 5 ✅
+        {ml:176,correct:false},  // último 6 ✗
+        {ml:309,correct:false},  // último 9 ✗
+        {ml:442,correct:false},  // último 2 ✗
+      ],
+      singleCorrect:185,
+      successMsg:'💉 Correto! 185 ml — último dígito 5, divisível por 5. Larva neutralizada!'
+    }
+  },
+
+  // ══════════════════════════════════════════
+  // APT 202 · NÍVEL 2 · ÷3 senha / ÷4 vacina
+  // ══════════════════════════════════════════
+  {
+    id:1,number:'202',floor:'APARTAMENTO 202',floorSub:'FASE 2 DE 6 · 2º ANDAR',
+    difficulty:2,diffLabel:'NÍVEL 2 — APRENDIZ',diffClass:'diff-2',alien:'🧠',
+    passwordPhase:{
+      scenario:`O 2º andar usa uma criptografia baseada na <strong>soma digital</strong>. Apenas números cuja <strong>soma de todos os dígitos é divisível por 3</strong> são aceitos. Some os dígitos de cada número e filtre os válidos!`,
+      hint:`÷3: some TODOS os dígitos. Se a soma for divisível por 3, o número também é. Ex: 561 → 5+6+1 = 12 → 12÷3 = 4 ✅`,
+      question:'Quais números têm soma dos dígitos divisível por 3?',
+      choices:[
+        {value:561, correct:true},   // 5+6+1=12 ÷3 ✅
+        {value:125, correct:false},  // 1+2+5=8 ✗
+        {value:2034,correct:true},   // 2+0+3+4=9 ÷3 ✅
+        {value:1462,correct:false},  // 1+4+6+2=13 ✗
+        {value:777, correct:true},   // 7+7+7=21 ÷3 ✅
+        {value:863, correct:false},  // 8+6+3=17 ✗
+      ],
+      correctKey:[561,2034,777],mode:'multi',
+      successMsg:'🔓 Somas corretas! 561→12, 2034→9, 777→21 — todas ÷3!'
+    },
+    vaccinePhase:{
+      scenario:`O núcleo cerebral do Devorador tem uma blindagem especial. A dose deve ter seus <strong>dois últimos dígitos formando um número divisível por 4</strong>. Não confie no número inteiro — analise apenas o final!`,
+      hint:`÷4: verifique APENAS os dois últimos dígitos. Se esse par for divisível por 4, o número inteiro também é. Ex: 3.916 → últimos: 16 → 16÷4 = 4 ✅`,
+      options:[
+        {ml:3916,correct:true},  // 16÷4=4 ✅
+        {ml:3918,correct:false}, // 18÷4=4.5 ✗
+        {ml:2154,correct:false}, // 54÷4=13.5 ✗
+        {ml:7130,correct:false}, // 30÷4=7.5 ✗
+      ],
+      singleCorrect:3916,
+      successMsg:'💉 Preciso! 3916 ml — dois últimos dígitos 16, e 16÷4=4. Blindagem quebrada!'
+    }
+  },
+
+  // ══════════════════════════════════════════
+  // APT 303 · NÍVEL 3 · ÷9 senha / ÷15 vacina
+  // ══════════════════════════════════════════
+  {
+    id:2,number:'303',floor:'APARTAMENTO 303',floorSub:'FASE 3 DE 6 · 3º ANDAR',
+    difficulty:3,diffLabel:'NÍVEL 3 — INTERMEDIÁRIO',diffClass:'diff-3',alien:'🫀',
+    passwordPhase:{
+      scenario:`O 3º andar opera com <strong>frequências biológicas</strong>. A trava só aceita números onde a soma dos dígitos é <strong>divisível por 9</strong> — o critério é mais restrito que o do ÷3. Cuidado: alguns números passam no teste do ÷3 mas <em>falham no ÷9</em>!`,
+      hint:`÷9: some todos os dígitos. A soma precisa ser divisível por 9 (9, 18, 27...). Se passar no ÷9, passa no ÷3 também — mas não o contrário!`,
+      question:'Quais números são divisíveis por 9? (soma dos dígitos ÷9)',
+      choices:[
+        {value:1134,correct:true},   // 1+1+3+4=9 ✅
+        {value:1234,correct:false},  // 1+2+3+4=10 ✗
+        {value:3456,correct:true},   // 3+4+5+6=18 ✅
+        {value:4567,correct:false},  // 4+5+6+7=22 ✗
+        {value:8019,correct:true},   // 8+0+1+9=18 ✅
+        {value:6328,correct:false},  // 6+3+2+8=19 ✗
+      ],
+      correctKey:[1134,3456,8019],mode:'multi',
+      successMsg:'🔓 Somas confirmadas! 1134→9, 3456→18, 8019→18 — todas divisíveis por 9!'
+    },
+    vaccinePhase:{
+      scenario:`Este núcleo exige uma dose <strong>divisível por 5 E por 3 ao mesmo tempo</strong> — ou seja, divisível por <em>15</em>. Verifique dois critérios: o último dígito (para ÷5) e a soma total (para ÷3). Ambos precisam passar!`,
+      hint:`÷15 = ÷5 e ÷3 juntos. Último dígito: 0 ou 5 (÷5). Soma dos dígitos ÷3 (÷3). Os dois devem ser verdadeiros!`,
+      options:[
+        {ml:2355,correct:true},  // último 5 ✅, 2+3+5+5=15 ÷3 ✅
+        {ml:2350,correct:false}, // último 0 ✅ mas 2+3+5+0=10 ✗
+        {ml:1435,correct:false}, // último 5 ✅ mas 1+4+3+5=13 ✗
+        {ml:3610,correct:false}, // último 0 ✅ mas 3+6+1+0=10 ✗
+      ],
+      singleCorrect:2355,
+      successMsg:'💉 Perfeito! 2355 ml — último 5 (÷5) e soma 15 (÷3). Núcleo dissolvido!'
+    }
+  },
+
+  // ══════════════════════════════════════════
+  // APT 404 · NÍVEL 4 · ÷12 senha / ÷6 vacina
+  // ══════════════════════════════════════════
+  {
+    id:3,number:'404',floor:'APARTAMENTO 404',floorSub:'FASE 4 DE 6 · 4º ANDAR',
+    difficulty:4,diffLabel:'NÍVEL 4 — AVANÇADO',diffClass:'diff-4',alien:'🦑',
+    passwordPhase:{
+      scenario:`<strong>ERRO 404 — ACESSO NEGADO!</strong> A trava do 4º andar usa um protocolo duplo: só aceita números <strong>divisíveis por 4 E por 3 simultaneamente</strong> — o equivalente a divisível por <em>12</em>. Um número que passa em apenas um dos testes será <em>rejeitado</em>. Aplique os dois critérios em cada número!`,
+      hint:`÷12 = ÷4 e ÷3 juntos. ÷4: dois últimos dígitos ÷4. ÷3: soma dos dígitos ÷3. Falhou em um → rejeitado!`,
+      question:'Quais são divisíveis por 4 E por 3 ao mesmo tempo (÷12)?',
+      choices:[
+        {value:1236,correct:true},   // 36÷4=9 ✅, 1+2+3+6=12 ÷3 ✅
+        {value:4136,correct:false},  // 36÷4=9 ✅ mas 4+1+3+6=14 ✗
+        {value:2016,correct:true},   // 16÷4=4 ✅, 2+0+1+6=9 ÷3 ✅
+        {value:3618,correct:false},  // 18÷4=4.5 ✗, 3+6+1+8=18 ÷3 ✅ (passa em ÷3 mas falha em ÷4)
+        {value:5724,correct:true},   // 24÷4=6 ✅, 5+7+2+4=18 ÷3 ✅
+        {value:1514,correct:false},  // 14÷4=3.5 ✗, 1+5+1+4=11 ✗
+      ],
+      correctKey:[1236,2016,5724],mode:'multi',
+      successMsg:'🔓 Dupla aprovada! 1236(36÷4, soma=12), 2016(16÷4, soma=9), 5724(24÷4, soma=18)!'
+    },
+    vaccinePhase:{
+      scenario:`O núcleo tenta se regenerar! A dose precisa ser <strong>divisível por 6</strong>, ou seja, divisível por <em>2 E por 3 ao mesmo tempo</em>. Atenção para os falsos positivos: alguns números são pares mas não passam no teste do ÷3, e vice-versa!`,
+      hint:`÷6 = ÷2 e ÷3. Último dígito par (÷2) E soma dos dígitos ÷3. Se falhar em qualquer um → dose inativa!`,
+      options:[
+        {ml:4812,correct:true},  // par ✅, 4+8+1+2=15 ÷3 ✅
+        {ml:4814,correct:false}, // par ✅ mas 4+8+1+4=17 ✗
+        {ml:3219,correct:false}, // ímpar ✗, 3+2+1+9=15 ÷3 ✅ (passa em ÷3 mas falha em ÷2)
+        {ml:7610,correct:false}, // par ✅ mas 7+6+1+0=14 ✗
+      ],
+      singleCorrect:4812,
+      successMsg:'💉 4812 ml — par (÷2) e soma 15 (÷3). Regeneração bloqueada!'
+    }
+  },
+
+  // ══════════════════════════════════════════
+  // APT 505 · NÍVEL 5 · ÷18 senha / ÷20 vacina
+  // ══════════════════════════════════════════
+  {
+    id:4,number:'505',floor:'APARTAMENTO 505',floorSub:'FASE 5 DE 6 · 5º ANDAR',
+    difficulty:5,diffLabel:'NÍVEL 5 — ESPECIALISTA',diffClass:'diff-5',alien:'👁️',
+    passwordPhase:{
+      scenario:`<strong>FREQUÊNCIA PSÍQUICA DETECTADA!</strong> O Devorador alterou o sistema de segurança do 5º andar. A senha agora exige números <strong>divisíveis por 2 E por 9 simultaneamente</strong> — equivalente a ÷18. Muitos números passam em apenas um critério para te confundir. Verifique os DOIS obrigatoriamente!`,
+      hint:`÷18 = ÷2 e ÷9 juntos. ÷2: último dígito par. ÷9: soma dos dígitos ÷9 (soma = 9, 18, 27...). Falhar em qualquer um = acesso negado!`,
+      question:'Quais são divisíveis por 2 E por 9 (= ÷18)?',
+      choices:[
+        {value:4518,correct:true},   // par ✅, 4+5+1+8=18 ÷9 ✅
+        {value:4517,correct:false},  // ímpar ✗, 4+5+1+7=17 ✗
+        {value:6372,correct:true},   // par ✅, 6+3+7+2=18 ÷9 ✅
+        {value:6374,correct:false},  // par ✅ mas 6+3+7+4=20 ✗
+        {value:9054,correct:true},   // par ✅, 9+0+5+4=18 ÷9 ✅
+        {value:9045,correct:false},  // ímpar ✗, 9+0+4+5=18 ÷9 ✅ (passa ÷9 mas falha ÷2!)
+      ],
+      correctKey:[4518,6372,9054],mode:'multi',
+      successMsg:'🔓 Frequência decodificada! 4518, 6372 e 9054 — todos pares e com soma 18!'
+    },
+    vaccinePhase:{
+      scenario:`O olho do Devorador emite radiação mental! A dose precisa ser <strong>divisível por 4 E por 5 simultaneamente</strong> — equivalente a ÷20. Dica estratégica: para ser ÷4 e ÷5 ao mesmo tempo, o número <em>obrigatoriamente termina em 0</em>, e os dois últimos dígitos devem ser divisíveis por 4!`,
+      hint:`÷20 = ÷4 e ÷5. Último dígito: só pode ser 0 (÷2 e ÷5). Dois últimos ÷4: terminações válidas são 20, 40, 60, 80. Ex: 3.820 → 20÷4=5 ✅ e ÷5 ✅`,
+      options:[
+        {ml:3820,correct:true},  // 20÷4=5 ✅, último 0 ✅
+        {ml:3830,correct:false}, // 30÷4=7.5 ✗, último 0 ✅ (falha ÷4)
+        {ml:4815,correct:false}, // último 5 ✅÷5, mas 15÷4=3.75 ✗ e ímpar
+        {ml:1950,correct:false}, // 50÷4=12.5 ✗, último 0 ✅ (falha ÷4)
+      ],
+      singleCorrect:3820,
+      successMsg:'💉 Preciso! 3820 ml — termina em 20 (÷4 ✅ e ÷5 ✅). Radiação bloqueada!'
+    }
+  },
+
+  // ══════════════════════════════════════════
+  // APT 601 · BOSS · ÷30 senha / ÷36 vacina
+  // ══════════════════════════════════════════
+  {
+    id:5,number:'601',floor:'APARTAMENTO 601 — BOSS',floorSub:'FASE 6 DE 6 · COBERTURA · CONFRONTO FINAL',
+    difficulty:6,diffLabel:'☠ BOSS FINAL — DEVORADOR DE MENTES',diffClass:'diff-6',alien:'👾',
+    passwordPhase:{
+      scenario:`<strong>CONFRONTO FINAL — MÁXIMA AMEAÇA!</strong> O Devorador de Mentes em forma plena usa uma senha de <strong>três critérios simultâneos</strong>: o número deve ser divisível por <em>2, por 3 E por 5 ao mesmo tempo</em> — ou seja, divisível por <strong>30</strong>. Qualquer falha em um único critério e a porta permanece selada. Analise cada número com total atenção!`,
+      hint:`÷30 = ÷2 e ÷3 e ÷5. ÷2 e ÷5 juntos → OBRIGATÓRIO terminar em 0. Depois verifique se a soma ÷3. Dois testes, um número!`,
+      question:'Quais são divisíveis por 2, por 3 E por 5 (= ÷30)?',
+      choices:[
+        {value:1020,correct:true},   // último 0 ✅, 1+0+2+0=3 ÷3 ✅
+        {value:1010,correct:false},  // último 0 ✅ mas 1+0+1+0=2 ✗
+        {value:2370,correct:true},   // último 0 ✅, 2+3+7+0=12 ÷3 ✅
+        {value:2450,correct:false},  // último 0 ✅ mas 2+4+5+0=11 ✗
+        {value:7920,correct:true},   // último 0 ✅, 7+9+2+0=18 ÷3 ✅
+        {value:6400,correct:false},  // último 0 ✅ mas 6+4+0+0=10 ✗
+      ],
+      correctKey:[1020,2370,7920],mode:'multi',
+      successMsg:'🔓 PORTA DO BOSS ABERTA! 1020(soma=3), 2370(soma=12), 7920(soma=18) — todos ÷30!'
+    },
+    vaccinePhase:{
+      scenario:`<strong>DOSE FINAL — VITÓRIA OU DERROTA!</strong> O Devorador em sua forma máxima possui <strong>blindagem quádrupla</strong>! A Vacina Mnemônica X-7 ULTRA só funciona se a dose for divisível por <em>4 E por 9 simultaneamente</em> — equivalente a ÷<strong>36</strong>. Use os dois critérios: verifique os dois últimos dígitos (÷4) E a soma total (÷9). Falhar agora é missão fracassada!`,
+      hint:`÷36 = ÷4 e ÷9. ÷4: dois últimos dígitos ÷4. ÷9: soma total dos dígitos ÷9 (9, 18, 27...). Muitas opções passam em apenas um — verifique os DOIS!`,
+      options:[
+        {ml:5796,correct:true},  // 96÷4=24 ✅, 5+7+9+6=27 ÷9 ✅
+        {ml:3168,correct:false}, // 68÷4=17 ✗, 3+1+6+8=18 ÷9 ✅ (passa ÷9, falha ÷4)
+        {ml:5792,correct:false}, // 92÷4=23 ✅, 5+7+9+2=23 ✗ (passa ÷4, falha ÷9)
+        {ml:4518,correct:false}, // 18÷4=4.5 ✗, 4+5+1+8=18 ÷9 ✅ (passa ÷9, falha ÷4)
+      ],
+      singleCorrect:5796,
+      successMsg:'💉 DOSE MÁXIMA! 5796 ml — 96÷4=24 (÷4 ✅) e soma 27 (÷9 ✅). DEVORADOR NEUTRALIZADO!'
+    }
+  }
+];
+
+/* ═══════════════════════════════════════════════
+   GAME DATA — MISSION 2 · Hospital São Numeraldo
+═══════════════════════════════════════════════ */
+const MISSION2_ROOMS=[
+  // ── ALA A · Múltiplos ──
+  {
+    id:0,number:'A',floor:'ALA A — RECEPÇÃO',floorSub:'SALA 1 DE 6 · ENTRADA DO HOSPITAL',
+    difficulty:1,diffLabel:'NÍVEL 1 — INICIANTE',diffClass:'diff-1',alien:'👻',
+    passwordPhase:{
+      scenario:`As portas da Ala A estão seladas por energia espectral! O Fantasma reprogramou as fechaduras para aceitar apenas <strong>múltiplos de 6</strong>. Lembre-se: um número é múltiplo de 6 quando pode ser escrito como 6×k para algum inteiro k.`,
+      hint:`Múltiplos de 6: 6, 12, 18, 24, 30, 36, 42, 48, 54... Se dividir por 6 e o resto for zero, é múltiplo!`,
+      question:'Quais são múltiplos de 6? Selecione todos.',
+      choices:[
+        {value:18,correct:true},  // 6×3
+        {value:23,correct:false},
+        {value:42,correct:true},  // 6×7
+        {value:31,correct:false},
+        {value:54,correct:true},  // 6×9
+        {value:37,correct:false},
+      ],
+      correctKey:[18,42,54],mode:'multi',
+      successMsg:'🔓 Correto! 18=6×3, 42=6×7, 54=6×9 — todos múltiplos de 6!'
+    },
+    vaccinePhase:{
+      phaseLabel:'ATIVAR CÁPSULA ESPECTRAL',unit:'Hz',icon:'📡',
+      scenario:`Energia espectral detectada! A Cápsula precisa de uma frequência que seja <strong>múltiplo de 7</strong> para criar o campo de contenção. Múltiplos de 7: 7, 14, 21, 28, 35, 42, 49...`,
+      hint:`Múltiplo de 7: divide por 7 sem resto. Verifique cada opção!`,
+      options:[{ml:49,correct:true},{ml:44,correct:false},{ml:50,correct:false},{ml:53,correct:false}],
+      singleCorrect:49,
+      successMsg:'📡 49 Hz — 7×7=49, múltiplo de 7! Espectro desta ala contido!'
+    }
+  },
+  // ── ALA B · Divisores ──
+  {
+    id:1,number:'B',floor:'ALA B — ARQUIVO MÉDICO',floorSub:'SALA 2 DE 6 · 1º CORREDOR',
+    difficulty:2,diffLabel:'NÍVEL 2 — APRENDIZ',diffClass:'diff-2',alien:'🫥',
+    passwordPhase:{
+      scenario:`Os arquivos desta ala são protegidos por um <strong>código de divisores</strong>! O sistema aceita apenas números que sejam <strong>divisores de 24</strong> — números que dividem 24 exatamente, sem deixar resto. Teste: 24 ÷ candidato = resultado exato?`,
+      hint:`Divisores de 24: tente cada número. 24÷4=6 (exato ✅), 24÷5=4,8 (não exato ❌). Se for exato, é divisor!`,
+      question:'Quais são divisores de 24?',
+      choices:[
+        {value:4,correct:true},   // 24÷4=6
+        {value:5,correct:false},
+        {value:6,correct:true},   // 24÷6=4
+        {value:7,correct:false},
+        {value:8,correct:true},   // 24÷8=3
+        {value:9,correct:false},
+      ],
+      correctKey:[4,6,8],mode:'multi',
+      successMsg:'🔓 Divisores confirmados! 24÷4=6, 24÷6=4, 24÷8=3 — todos exatos!'
+    },
+    vaccinePhase:{
+      phaseLabel:'ATIVAR CÁPSULA ESPECTRAL',unit:'Hz',icon:'📡',
+      scenario:`O espectro se esconde nos arquivos! A frequência de contenção deve ser um <strong>divisor de 48 maior que 10</strong>. Pense: quais números dividem 48 sem deixar resto E são maiores que 10?`,
+      hint:`Divisores de 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. Quais são maiores que 10?`,
+      options:[{ml:12,correct:true},{ml:14,correct:false},{ml:22,correct:false},{ml:7,correct:false}],
+      singleCorrect:12,
+      successMsg:'📡 12 Hz — 48÷12=4 ✅ e 12>10. Arquivo espectral selado!'
+    }
+  },
+  // ── ALA C · Números Primos ──
+  {
+    id:2,number:'C',floor:'ALA C — LABORATÓRIO',floorSub:'SALA 3 DE 6 · ALA CENTRAL',
+    difficulty:3,diffLabel:'NÍVEL 3 — INTERMEDIÁRIO',diffClass:'diff-3',alien:'🕯️',
+    passwordPhase:{
+      scenario:`A energia do Fantasma perturbou o Laboratório! O código exige <strong>números primos</strong>. Um número primo tem <em>exatamente 2 divisores</em>: o número 1 e ele mesmo. Atenção: o número 1 NÃO é primo (tem só 1 divisor)!`,
+      hint:`Primo = só 2 divisores (1 e si mesmo). Para testar: tente dividir por 2, 3, 5, 7... Se nenhum dividir exatamente, é primo!`,
+      question:'Quais são números primos?',
+      choices:[
+        {value:11,correct:true},  // primo
+        {value:15,correct:false}, // 3×5
+        {value:17,correct:true},  // primo
+        {value:21,correct:false}, // 3×7
+        {value:23,correct:true},  // primo
+        {value:27,correct:false}, // 3³
+      ],
+      correctKey:[11,17,23],mode:'multi',
+      successMsg:'🔓 Primos confirmados! 11, 17 e 23 têm exatamente 2 divisores cada!'
+    },
+    vaccinePhase:{
+      phaseLabel:'ATIVAR CÁPSULA ESPECTRAL',unit:'Hz',icon:'📡',
+      scenario:`A chama espectral precisa de uma frequência <strong>primo</strong> para ser extinta! Apenas números primos geram o campo de anulação espectral correto. Identifique o primo!`,
+      hint:`Primo = exatamente 2 divisores. Teste cada opção dividindo por 2, 3, 5...`,
+      options:[{ml:37,correct:true},{ml:39,correct:false},{ml:35,correct:false},{ml:33,correct:false}],
+      singleCorrect:37,
+      successMsg:'📡 37 Hz — primo! Divisores: só 1 e 37. Chama extinta!'
+    }
+  },
+  // ── ALA D · Decomposição em Fatores Primos ──
+  {
+    id:3,number:'D',floor:'ALA D — RADIOLOGIA',floorSub:'SALA 4 DE 6 · ALA LESTE',
+    difficulty:4,diffLabel:'NÍVEL 4 — AVANÇADO',diffClass:'diff-4',alien:'💀',
+    passwordPhase:{
+      scenario:`As radiografias revelam padrões espectrais baseados em <strong>decomposição em fatores primos</strong>! O código aceita apenas <em>potências puras de 2</em> — números cuja decomposição tem <strong>apenas o fator primo 2</strong>: 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64...`,
+      hint:`Potências de 2: 2, 4, 8, 16, 32, 64. Se decompor o número e aparecer qualquer outro fator primo (3, 5, 7...) não é potência de 2!`,
+      question:'Quais são potências de 2 (decomposição SOMENTE com fator 2)?',
+      choices:[
+        {value:16,correct:true},  // 2⁴
+        {value:14,correct:false}, // 2×7
+        {value:32,correct:true},  // 2⁵
+        {value:12,correct:false}, // 2²×3
+        {value:64,correct:true},  // 2⁶
+        {value:24,correct:false}, // 2³×3
+      ],
+      correctKey:[16,32,64],mode:'multi',
+      successMsg:'🔓 Potências puras! 16=2⁴, 32=2⁵, 64=2⁶ — apenas fator primo 2!'
+    },
+    vaccinePhase:{
+      phaseLabel:'ATIVAR CÁPSULA ESPECTRAL',unit:'Hz',icon:'📡',
+      scenario:`O fantasma se funde com o equipamento de raio-X! A frequência correta é o número correspondente à decomposição <strong>2³ × 3</strong>. Calcule: 2³ = 8, então 8 × 3 = ?`,
+      hint:`2³ × 3 = 8 × 3. Calcule passo a passo!`,
+      options:[{ml:24,correct:true},{ml:18,correct:false},{ml:36,correct:false},{ml:12,correct:false}],
+      singleCorrect:24,
+      successMsg:'📡 24 Hz — 2³×3 = 8×3 = 24! Decomposição correta. Fantasma expulso!'
+    }
+  },
+  // ── ALA E · MMC ──
+  {
+    id:4,number:'E',floor:'ALA E — UTI',floorSub:'SALA 5 DE 6 · ALA NORTE',
+    difficulty:5,diffLabel:'NÍVEL 5 — ESPECIALISTA',diffClass:'diff-5',alien:'🌫️',
+    passwordPhase:{
+      scenario:`A UTI está em estado crítico! Os monitores só respondem a <strong>múltiplos comuns de 4 E de 6 ao mesmo tempo</strong>. O menor número que é múltiplo de ambos chama-se <em>MMC (Mínimo Múltiplo Comum)</em>. O MMC(4,6)=12, então os múltiplos comuns são 12, 24, 36...`,
+      hint:`Múltiplos de 4: 4,8,12,16,20,24,28,32,36... Múltiplos de 6: 6,12,18,24,30,36... Os que aparecem nas DUAS listas são múltiplos comuns!`,
+      question:'Quais são múltiplos comuns de 4 E de 6?',
+      choices:[
+        {value:12,correct:true},  // 4×3=12, 6×2=12 ✅
+        {value:16,correct:false}, // 16÷6≈2,7 ✗
+        {value:24,correct:true},  // 4×6=24, 6×4=24 ✅
+        {value:30,correct:false}, // 30÷4=7,5 ✗
+        {value:36,correct:true},  // 4×9=36, 6×6=36 ✅
+        {value:40,correct:false}, // 40÷6≈6,7 ✗
+      ],
+      correctKey:[12,24,36],mode:'multi',
+      successMsg:'🔓 Múltiplos comuns! 12, 24 e 36 são divisíveis por 4 E por 6. MMC(4,6)=12!'
+    },
+    vaccinePhase:{
+      phaseLabel:'ATIVAR CÁPSULA ESPECTRAL',unit:'Hz',icon:'📡',
+      scenario:`A névoa espectral exige o <strong>MMC de 6 e 8</strong> como frequência de contenção. Liste os múltiplos de cada um e encontre o primeiro número que aparece nas duas listas!`,
+      hint:`Múltiplos de 6: 6,12,18,24... Múltiplos de 8: 8,16,24... O PRIMEIRO comum é o MMC!`,
+      options:[{ml:24,correct:true},{ml:48,correct:false},{ml:16,correct:false},{ml:12,correct:false}],
+      singleCorrect:24,
+      successMsg:'📡 24 Hz — MMC(6,8)=24! Múltiplos de 6:...24. Múltiplos de 8:...24. Névoa dissipada!'
+    }
+  },
+  // ── BOSS · MDC ──
+  {
+    id:5,number:'F',floor:'CENTRO CIRÚRGICO — BOSS',floorSub:'SALA 6 DE 6 · CONFRONTO FINAL',
+    difficulty:6,diffLabel:'☠ BOSS FINAL — O FANTASMA',diffClass:'diff-6',alien:'👻',
+    passwordPhase:{
+      scenario:`<strong>CONFRONTO FINAL!</strong> O Fantasma usa o <strong>MDC (Máximo Divisor Comum)</strong> como última linha de defesa! Para abrir esta porta, identifique os números que são <em>divisores de AMBOS 12 e 18 ao mesmo tempo</em> — esses são os divisores comuns. O maior deles é o MDC!`,
+      hint:`Divisores de 12: 1,2,3,4,6,12. Divisores de 18: 1,2,3,6,9,18. Divisores COMUNS (nos dois): 1, 2, 3, 6. MDC(12,18)=6!`,
+      question:'Quais números dividem TANTO 12 QUANTO 18 (divisores comuns)?',
+      choices:[
+        {value:2,correct:true},   // divide 12 e 18 ✅
+        {value:4,correct:false},  // divide 12 mas não 18 ✗
+        {value:3,correct:true},   // divide 12 e 18 ✅
+        {value:5,correct:false},  // não divide nenhum ✗
+        {value:6,correct:true},   // divide 12 e 18 ✅
+        {value:9,correct:false},  // divide 18 mas não 12 ✗
+      ],
+      correctKey:[2,3,6],mode:'multi',
+      successMsg:'🔓 BOSS DESBLOQUEADO! 2, 3 e 6 dividem tanto 12 quanto 18! MDC(12,18)=6!'
+    },
+    vaccinePhase:{
+      phaseLabel:'SELAR O FANTASMA NA CÁPSULA',unit:'Hz',icon:'🌀',
+      scenario:`<strong>AGORA OU NUNCA!</strong> Para fechar a Cápsula Espectral permanentemente, a frequência deve ser o <strong>MDC de 36 e 48</strong>. Encontre o MAIOR número que divide AMBOS 36 e 48!`,
+      hint:`Divisores de 36: 1,2,3,4,6,9,12,18,36. Divisores de 48: 1,2,3,4,6,8,12,16,24,48. O MAIOR divisor comum é o MDC!`,
+      options:[{ml:12,correct:true},{ml:6,correct:false},{ml:18,correct:false},{ml:24,correct:false}],
+      singleCorrect:12,
+      successMsg:'🌀 12 Hz — MDC(36,48)=12! Maior divisor comum. FANTASMA APRISIONADO PARA SEMPRE!'
+    }
+  }
+];
+
+/* Active mission pointer (reassigned on mission switch) */
+let APARTMENTS=MISSION1_ROOMS;
+
+/* ═══════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════ */
+const State={
+  apartmentIdx:0,lives:3,phase:'password',
+  selectedChoices:[],passwordSolved:false,
+  errors:0,startTime:null,wrongAttempts:[],
+  teamName:'',players:[],tabSwitches:0,
+  monsterHp:120,currentMission:1
+};
+
+/* ═══════════════════════════════════════════════
+   DOM HELPERS
+═══════════════════════════════════════════════ */
+function $(id){return document.getElementById(id);}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════
+   TEAM REGISTRATION
+═══════════════════════════════════════════════ */
+function updateTeamPreview(){
+  const name=$('teamNameInput').value.trim();
+  const p1=$('player1').value.trim();
+  const box=$('teamPreviewBox');
+  if(name&&p1){
+    const players=[$('player1'),$('player2'),$('player3'),$('player4')]
+      .map(i=>i.value.trim()).filter(Boolean).map((n,i)=>`Agente ${i+1}: ${n}`).join(' | ');
+    box.innerHTML=`🏷 <strong>${name}</strong><br><span style="font-size:0.72rem;opacity:0.8">${players}</span>`;
+    box.classList.add('visible');
+  } else {
+    box.classList.remove('visible');
+  }
+}
+
+function confirmRegistration(){
+  const name=$('teamNameInput').value.trim();
+  const p1=$('player1').value.trim();
+  const err=$('registerError');
+  if(!name){err.textContent='⚠ Insira o nome da equipe!';err.style.display='block';return;}
+  if(!p1){err.textContent='⚠ Insira pelo menos o Agente 1!';err.style.display='block';return;}
+  err.style.display='none';
+  State.teamName=name;
+  State.players=[$('player1'),$('player2'),$('player3'),$('player4')].map(i=>i.value.trim()).filter(Boolean);
+  startGame();
+}
+
+/* ═══════════════════════════════════════════════
+   BUILDING MAP
+═══════════════════════════════════════════════ */
+function drawBuildingMap(currentIdx){
+  const svg=$('buildingMiniMap');
+  const w=840,startX=30;
+  const blockW=(w-startX*2-40)/6;
+  let html='';
+  APARTMENTS.forEach((room,i)=>{
+    const x=startX+i*(blockW+8);
+    const isActive=i===currentIdx,isPassed=i<currentIdx,isBoss=i===5;
+    const bg=isActive?(isBoss?'#3d0e6e':'#0d2a1e'):isPassed?'#071510':'#08061a';
+    const bc=isActive?(isBoss?'#b44dff':'#00f5c4'):isPassed?'#006633':'#1e1840';
+    const tc=isActive?(isBoss?'#b44dff':'#00f5c4'):isPassed?'#006633':'#2d2650';
+    html+=`<rect x="${x}" y="8" width="${blockW}" height="44" rx="3" fill="${bg}" stroke="${bc}" stroke-width="${isActive?2:1}"/>`;
+    if(isActive)html+=`<rect x="${x}" y="8" width="${blockW}" height="44" rx="3" fill="none" stroke="${isBoss?'#b44dff':'#00f5c4'}" stroke-width="2" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/></rect>`;
+    const bossIcon=State.currentMission===2?'👻':'👾';
+    const icon=isBoss?bossIcon:isPassed?'✅':isActive?'🚨':'🔒';
+    html+=`<text x="${x+blockW/2}" y="27" text-anchor="middle" font-size="13">${icon}</text>`;
+    html+=`<text x="${x+blockW/2}" y="44" text-anchor="middle" fill="${tc}" font-family="'Share Tech Mono',monospace" font-size="9" letter-spacing="1">${room.number}</text>`;
+  });
+  svg.innerHTML=html;
+}
+
+/* ═══════════════════════════════════════════════
+   HUD
+═══════════════════════════════════════════════ */
+function updateHUD(){
+  const apt=APARTMENTS[State.apartmentIdx];
+  $('hudFloor').textContent=apt.floor;
+  $('hudFloorSub').textContent=apt.floorSub;
+  $('doorNumber').textContent=apt.number;
+  const roomWord=State.currentMission===2?'ALA':'APT';
+  $('doorAptLabel').textContent=`${roomWord} ${apt.number}`;
+  $('doorKeypadDisplay').textContent='_ _ _ _';
+  $('doorFrame').className='door-frame';
+  $('doorLockIcon').textContent='🔒';
+  $('doorLockIcon').className='door-lock';
+  $('hudTeamName').textContent=State.teamName||'EQUIPE';
+  // HUD minimap label
+  const mapLabel=document.querySelector('.building-map-label');
+  if(mapLabel)mapLabel.textContent=State.currentMission===2?'▸ MAPA DO HOSPITAL SÃO NUMERALDO':'▸ MAPA DO EDIFÍCIO NUMÉRICA';
+  const icons=$('hudLives').querySelectorAll('.life-icon');
+  icons.forEach((ic,i)=>ic.classList.toggle('lost',i>=State.lives));
+  $('progressFill').style.width=Math.round((State.apartmentIdx/APARTMENTS.length)*100)+'%';
+  drawBuildingMap(State.apartmentIdx);
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER PHASES
+═══════════════════════════════════════════════ */
+function renderChallenge(){
+  const apt=APARTMENTS[State.apartmentIdx];
+  const area=$('challengeArea');
+  area.innerHTML='';
+  if(State.phase==='password') renderPasswordPhase(apt,area);
+  else renderVaccinePhase(apt,area);
+}
+
+/* ─ shuffle util ─ */
+function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ── PASSWORD ── */
+function renderPasswordPhase(apt,container){
+  const pp=apt.passwordPhase;
+  State.selectedChoices=[];
+  // Shuffle choices each render so positions vary
+  const shuffled=shuffleArray(pp.choices.map((c,origIdx)=>({...c,origIdx})));
+  const panel=document.createElement('div');
+  panel.className='panel pulse-purple slide-in';
+  panel.innerHTML=`
+    <div class="challenge-panel-inner">
+      <div class="challenge-room-header">
+        <span style="font-size:1.6rem">${apt.alien}</span>
+        <span class="challenge-difficulty ${apt.diffClass}">${apt.diffLabel}</span>
+      </div>
+      <div class="phase-label"><span class="phase-dot phase-dot-purple"></span>FASE 1 · SENHA DA PORTA</div>
+      <div class="challenge-scenario">${pp.scenario}</div>
+      <button class="hint-toggle-btn" onclick="toggleHint(this,'hint-pass-${apt.id}')">
+        💡 Ver Dica <span class="arrow">▼</span>
+      </button>
+      <div class="hint-box hidden" id="hint-pass-${apt.id}">
+        <span class="hint-title">📡 DICA DO AGENTE</span>
+        ${pp.hint}
+      </div>
+      <p class="password-question">${pp.question}</p>
+      <div class="password-display" id="passwordChoices">
+        ${shuffled.map((c,i)=>`
+          <button class="password-choice" data-idx="${c.origIdx}" data-value="${c.value}" data-correct="${c.correct}" onclick="togglePasswordChoice(this)">${c.value}</button>
+        `).join('')}
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;margin-top:0.8rem;flex-wrap:wrap">
+        <button class="btn btn-teal btn-md" onclick="submitPasswordPhase()">🔑 CONFIRMAR SENHA</button>
+        <span class="label">Selecione todos os números corretos</span>
+      </div>
+      <div class="feedback-toast" id="passFeedback"></div>
+    </div>`;
+  container.appendChild(panel);
+}
+
+function toggleHint(btn,hintId){
+  const hint=$(hintId);
+  const isOpen=!hint.classList.contains('hidden');
+  if(isOpen){hint.classList.add('hidden');btn.classList.remove('open');}
+  else{hint.classList.remove('hidden');btn.classList.add('open');}
+}
+
+function togglePasswordChoice(btn){
+  resumeAC();
+  btn.classList.toggle('selected');
+  const val=parseInt(btn.dataset.value);
+  const idx=State.selectedChoices.indexOf(val);
+  if(idx===-1)State.selectedChoices.push(val);else State.selectedChoices.splice(idx,1);
+  $('doorKeypadDisplay').textContent=State.selectedChoices.length>0?State.selectedChoices.join(' · '):'_ _ _ _';
+}
+
+function submitPasswordPhase(){
+  resumeAC();
+  const apt=APARTMENTS[State.apartmentIdx];
+  const pp=apt.passwordPhase;
+  const fb=$('passFeedback');
+  if(State.selectedChoices.length===0){fb.className='feedback-toast info';fb.textContent='⚠️ Selecione pelo menos um número!';return;}
+  const selected=[...State.selectedChoices].sort((a,b)=>a-b);
+  const correct=[...pp.correctKey].sort((a,b)=>a-b);
+  const isOk=JSON.stringify(selected)===JSON.stringify(correct);
+  if(isOk){
+    playUnlock();
+    pp.choices.forEach((c,i)=>{const b=document.querySelector(`[data-idx="${i}"]`);if(b&&c.correct)b.classList.add('correct');});
+    document.querySelector('[onclick="submitPasswordPhase()"]').disabled=true;
+    $('doorFrame').classList.add('unlocked');
+    $('doorLockIcon').className='door-unlocked-icon';
+    $('doorLockIcon').textContent='🔓';
+    $('doorKeypadDisplay').textContent='✅ ABERTO';
+    fb.className='feedback-toast ok';fb.textContent=pp.successMsg;
+    setTimeout(()=>{State.phase='vaccine';renderChallenge();},1800);
+  } else {
+    playWrong();State.lives--;State.errors++;
+    State.wrongAttempts.push({apt:apt.number,phase:'senha',tried:selected.join(', '),correct:correct.join(', ')});
+    updateHUD();
+    $('doorFrame').classList.add('locked');
+    setTimeout(()=>$('doorFrame').classList.remove('locked'),600);
+    State.selectedChoices.forEach(val=>{const b=document.querySelector(`[data-value="${val}"]`);if(b&&!pp.correctKey.includes(val))b.classList.add('wrong');});
+    State.selectedChoices=[];
+    document.querySelectorAll('.password-choice').forEach(b=>b.classList.remove('selected'));
+    if(State.lives<=0){setTimeout(()=>{saveResult('loss');gameOver();},800);return;}
+    fb.className='feedback-toast err';
+    fb.textContent=`❌ Senha errada! ${State.lives} vida${State.lives===1?'':'s'} restante${State.lives===1?'':'s'}.`;
+    $('doorKeypadDisplay').textContent='❌ NEGADO';
+    setTimeout(()=>{$('doorKeypadDisplay').textContent='_ _ _ _';},1200);
+  }
+}
+
+/* ── VACCINE / CAPSULE ── */
+function renderVaccinePhase(apt,container){
+  const maxHp=120;
+  const isBoss=apt.id===5;
+  if(isBoss) State.monsterHp=maxHp;
+  else       State.monsterHp=maxHp-(apt.id*20);
+
+  const hpPct=Math.round((State.monsterHp/maxHp)*100);
+  const hpBarColor=
+    hpPct>70?'linear-gradient(90deg,#cc0030,#ff3f6c,#ff8090)':
+    hpPct>40?'linear-gradient(90deg,#993300,#ff6600,#ffaa44)':
+             'linear-gradient(90deg,#550088,#9900cc,#cc55ff)';
+
+  // Mission 2 theming
+  const vp=apt.vaccinePhase;
+  const isM2=State.currentMission===2;
+  const phaseLabel=vp.phaseLabel||(isM2?'ATIVAR CÁPSULA ESPECTRAL':'APLICAR VACINA MNEMÔNICA X-7');
+  const unit=vp.unit||'ml';
+  const btnIcon=vp.icon||'💉';
+  const phaseDot='phase-dot-red';
+  const monsterName=isM2?`👻 ${apt.alien} — FORMA ESPECTRAL`:`${apt.alien} ${isBoss?'DEVORADOR DE MENTES':'NÚCLEO '+(apt.id+1)}`;
+  const boostLabel=isM2?'⚡ RECUPEROU ENERGIA ESPECTRAL!':'⚡ BOOST MÁXIMO';
+
+  const shuffledOpts=shuffleArray(vp.options);
+  const panel=document.createElement('div');
+  panel.className='panel panel-red slide-in';
+  panel.innerHTML=`
+    <div class="challenge-panel-inner">
+      <div class="phase-label"><span class="phase-dot ${phaseDot}"></span>FASE 2 · ${phaseLabel}</div>
+      <span class="alien-in-room">${apt.alien}</span>
+      <div class="monster-hp-section" id="monsterHpSection">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">
+          <span class="hp-title" style="margin:0">💀 RESISTÊNCIA DO ${isM2?'FANTASMA':'MONSTRO'}${isBoss?` <span style="color:var(--purple-hi);animation:diff-boss 1s ease-in-out infinite">${boostLabel}</span>`:''}</span>
+          <span style="font-family:var(--f-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:1px;">${monsterName}</span>
+        </div>
+        <div class="hp-track"><div class="hp-fill" id="monsterHpFill" style="width:${hpPct}%;background:${hpBarColor}"></div></div>
+        <div class="hp-row">
+          <span class="hp-pct" id="monsterHpPct">${State.monsterHp} / ${maxHp} HP</span>
+          <span class="hp-name" id="hpStatusMsg">${isBoss?`⚡ ${isM2?'Ressurgiu com força total!':'Recuperou toda a energia!'}`:`${State.monsterHp<maxHp?'Enfraquecido pelos confrontos anteriores':'Força total'}`}</span>
+        </div>
+      </div>
+      <div class="challenge-scenario">${vp.scenario}</div>
+      <button class="hint-toggle-btn" onclick="toggleHint(this,'hint-vacc-${apt.id}')">
+        💡 Ver Dica <span class="arrow">▼</span>
+      </button>
+      <div class="hint-box hidden" id="hint-vacc-${apt.id}">
+        <span class="hint-title">${isM2?'📡 PROTOCOLO ESPECTRAL':'💉 PROTOCOLO DE VACINAÇÃO'}</span>
+        ${vp.hint}
+      </div>
+      <div class="vaccine-meter">
+        <span class="meter-label">${isM2?'FREQUÊNCIA SELECIONADA':'DOSAGEM SELECIONADA'}</span>
+        <div class="meter-track"><div class="meter-fill" id="meterFill" style="width:0%"></div></div>
+        <div class="meter-value" id="meterValue">— ${unit}</div>
+      </div>
+      <p class="password-question" style="color:var(--red)">Escolha ${isM2?'a frequência correta (Hz)':'a dose correta (ml)'}:</p>
+      <div class="vaccine-options" id="vaccineOptions">
+        ${shuffledOpts.map((opt,i)=>`
+          <button class="vaccine-btn${isM2?' capsule-btn':''}" data-idx="${i}" data-ml="${opt.ml}" data-correct="${opt.correct}" onclick="selectVaccine(this)">
+            <span class="vaccine-icon">${btnIcon}</span>
+            <span class="vaccine-ml">${opt.ml}</span>
+            <span class="vaccine-unit">${unit}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback-toast" id="vaccFeedback"></div>
+    </div>`;
+  container.appendChild(panel);
+
+  if(isBoss){
+    const fill=document.getElementById('monsterHpFill');
+    const pct=document.getElementById('monsterHpPct');
+    if(fill){
+      fill.style.transition='none';
+      fill.style.width='33%';
+      fill.style.background='linear-gradient(90deg,#550088,#9900cc,#cc55ff)';
+      setTimeout(()=>{
+        fill.style.transition='width 1.8s cubic-bezier(0.2,0,0.1,1)';
+        fill.style.width='100%';
+        fill.style.background='linear-gradient(90deg,#7700cc,#b44dff,#dd88ff)';
+        let v=40;
+        const iv=setInterval(()=>{v=Math.min(120,v+4);if(pct)pct.textContent=v+' / 120 HP';if(v>=120)clearInterval(iv);},60);
+      },400);
+    }
+  }
+}
+
+function selectVaccine(btn){
+  resumeAC();
+  const ml=parseInt(btn.dataset.ml);
+  const isCorrect=btn.dataset.correct==='true';
+  const apt=APARTMENTS[State.apartmentIdx];
+  const fb=$('vaccFeedback');
+  const hpFill=$('monsterHpFill');
+  const hpPct=$('monsterHpPct');
+  const hpStatus=$('hpStatusMsg');
+  const maxHp=120;
+  const maxMl=Math.max(...apt.vaccinePhase.options.map(o=>o.ml));
+
+  $('meterFill').style.width=Math.min(100,(ml/maxMl)*100)+'%';
+  $('meterValue').textContent=ml+' ml';
+  document.querySelectorAll('.vaccine-btn').forEach(b=>b.disabled=true);
+
+  if(isCorrect){
+    btn.classList.add('correct-vaccine');
+    playVaccine();
+    fb.className='feedback-toast ok';
+    fb.textContent=apt.vaccinePhase.successMsg;
+    document.querySelectorAll('.vaccine-btn').forEach(b=>{
+      if(b.dataset.correct==='true'&&b!==btn)b.classList.add('correct-vaccine');
+    });
+    // Drena o HP atual até zero
+    const startHp=State.monsterHp;
+    if(hpFill){
+      hpFill.style.transition='width 1.6s cubic-bezier(0.4,0,0.2,1)';
+      hpFill.style.background='linear-gradient(90deg,#440015,#880030,#cc1040)';
+      hpFill.style.width='0%';
+    }
+    if(hpPct){
+      let v=startHp;
+      const step=Math.max(1,Math.ceil(startHp/16));
+      const iv=setInterval(()=>{
+        v=Math.max(0,v-step);
+        hpPct.textContent=v+' / '+maxHp+' HP';
+        if(v<=0){clearInterval(iv);hpPct.textContent='💀 0 / '+maxHp+' HP';}
+      },100);
+    }
+    if(hpStatus)hpStatus.textContent='Neutralizado!';
+    State.monsterHp=0;
+    setTimeout(()=>advanceApartment(),apt.id===5?2500:2200);
+
+  } else {
+    btn.classList.add('wrong-vaccine');
+    playWrong();
+    // Dose errada: HP NÃO muda, monstro apenas reage
+    if(hpFill){
+      hpFill.classList.add('hp-hit');
+      const prevBg=hpFill.style.background;
+      hpFill.style.background='linear-gradient(90deg,#ff8000,#ffcc00,#ff8000)';
+      setTimeout(()=>{hpFill.classList.remove('hp-hit');hpFill.style.background=prevBg;},500);
+    }
+    if(hpStatus){
+      hpStatus.textContent='Resistiu! Dose incorreta.';
+      setTimeout(()=>{if(hpStatus)hpStatus.textContent='Aguardando dose correta...';},800);
+    }
+    State.lives--;State.errors++;
+    State.wrongAttempts.push({apt:apt.number,phase:'vacina',tried:ml+' ml',correct:apt.vaccinePhase.singleCorrect+' ml'});
+    updateHUD();
+    playAlien();
+    if(State.lives<=0){setTimeout(()=>{saveResult('loss');gameOver();},900);return;}
+    // Reabilita botões não clicados
+    setTimeout(()=>{
+      document.querySelectorAll('.vaccine-btn:not(.wrong-vaccine)').forEach(b=>b.disabled=false);
+      $('meterFill').style.width='0%';
+      $('meterValue').textContent='— ml';
+    },1000);
+    fb.className='feedback-toast err';
+    fb.textContent=`⚠️ Dose incorreta — o monstro resistiu! HP: ${State.monsterHp}/${maxHp} · ${State.lives} vida${State.lives===1?'':'s'} restante${State.lives===1?'':'s'}.`;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   TRANSITIONS
+═══════════════════════════════════════════════ */
+function showOverlay(icon,title,sub,color,duration,cb){
+  const ov=$('overlayTransition');
+  $('overlayIcon').textContent=icon;
+  $('overlayTitle').textContent=title;$('overlayTitle').style.color=color;
+  $('overlaySub').textContent=sub;
+  ov.classList.add('show');
+  setTimeout(()=>{ov.classList.remove('show');if(cb)cb();},duration);
+}
+
+function advanceApartment(){
+  const apt=APARTMENTS[State.apartmentIdx];
+  if(State.apartmentIdx===APARTMENTS.length-1){
+    BossMusic.stop();GhostMusic.stop();
+    const victoryMsg=State.currentMission===2?'FANTASMA APRISIONADO!':'DEVORADOR NEUTRALIZADO!';
+    showOverlay('🎉',victoryMsg,'MISSÃO CUMPRIDA — A.R.C.A.N.E.','#00f5c4',2500,()=>{saveResult('win');winGame();});
+    playSuccess();return;
+  }
+  const isBoss=State.apartmentIdx===4;
+  const roomWord=State.currentMission===2?'ALA':'APT';
+  showOverlay('🔓',`${roomWord} ${apt.number} LIMPA!`,`AVANÇANDO PARA ${roomWord} ${APARTMENTS[State.apartmentIdx+1].number}…`,'#00f5c4',2000,()=>{
+    State.apartmentIdx++;State.phase='password';updateHUD();renderChallenge();
+    if(isBoss){
+      if(State.currentMission===2){
+        setTimeout(()=>{
+          showOverlay('👻','ALERTA! FANTASMA DETECTADO!','O ESPECTRO ESTÁ NO CENTRO CIRÚRGICO','#b44dff',2000,()=>{GhostMusic.start();});
+        },300);
+      } else {
+        setTimeout(()=>{
+          showOverlay('👾','ALERTA! BOSS DETECTADO!','O DEVORADOR ESTÁ NA COBERTURA','#b44dff',2000,()=>{BossMusic.start();});
+        },300);
+      }
+    }
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   WIN / GAME OVER
+═══════════════════════════════════════════════ */
+function winGame(){
+  const elapsed=Math.floor((Date.now()-State.startTime)/1000);
+  const m=Math.floor(elapsed/60),s=elapsed%60;
+
+  if(State.currentMission===1){
+    // Show Mission 1 complete screen with recruitment to M2
+    showScreen('screen-m1-complete');playSuccess();
+    const errs=State.errors,lives=State.lives;
+    const grade=errs===0&&lives===3?{cls:'badge-s',label:'S — ELITE',msg:'Perfeição absoluta! Zero erros e vidas intactas.'}:
+                errs<=2?{cls:'badge-a',label:'A — EXCELENTE',msg:'Desempenho excepcional com poucos erros.'}:
+                errs<=5?{cls:'badge-b',label:'B — BOM',msg:'Boa performance. Pratique para chegar ao S!'}:
+                        {cls:'badge-c',label:'C — COMPLETO',msg:'Missão concluída. Revise os critérios!'};
+    const badge=$('m1cBadge');
+    if(badge){badge.className=`m1c-badge ${grade.cls}`;badge.textContent=grade.label;}
+    const classify=$('m1cClassify');
+    if(classify)classify.textContent=grade.msg;
+    $('m1cStats').innerHTML=`
+      <div class="stat-card"><div class="stat-num" style="color:var(--teal)">6</div><div class="stat-label">APTS COMPLETADOS</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:${errs===0?'var(--green)':'var(--red)'}">${errs}</div><div class="stat-label">ERROS</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--amber)">${m}m ${s}s</div><div class="stat-label">TEMPO TOTAL</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--purple-hi)">${lives}</div><div class="stat-label">VIDAS RESTANTES</div></div>`;
+    return;
+  }
+
+  // Mission 2 final win
+  showScreen('screen-win');playSuccess();
+  $('winStatsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-num" style="color:var(--teal)">2</div><div class="stat-label">MISSÕES<br>COMPLETAS</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:${State.errors===0?'var(--green)':'var(--red)'}">${State.errors}</div><div class="stat-label">ERROS COMETIDOS</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--amber)">${m}m ${s}s</div><div class="stat-label">TEMPO TOTAL</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--purple-hi)">${State.lives}</div><div class="stat-label">VIDAS RESTANTES</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:${State.tabSwitches===0?'var(--green)':'var(--amber)'}">${State.tabSwitches}</div><div class="stat-label">TROCAS DE ABA</div></div>
+  `;
+}
+
+function gameOver(){
+  BossMusic.stop();GhostMusic.stop();
+  const isM2=State.currentMission===2;
+  document.getElementById('gameoverTitle').textContent=isM2?'FANTASMA SOLTO!':'MENTES APAGADAS!';
+  document.getElementById('gameoverSubtitle').textContent=isM2?'MISSÃO FRACASSADA — O ESPECTRO ESCAPOU':'MISSÃO FRACASSADA — VIDAS ESGOTADAS';
+  document.getElementById('gameoverDesc').textContent=isM2?'O Fantasma escapou pela brecha! Revise os conceitos de múltiplos, divisores e primos e tente novamente!':'O Devorador de Mentes foi mais rápido. Revise os critérios de divisibilidade e tente novamente!';
+  showScreen('screen-gameover');playAlien();
+  let wrongList=State.wrongAttempts.length>0?State.wrongAttempts.map(w=>`• ${w.apt} (${w.phase}): tentou ${w.tried} — correto: ${w.correct}`).join('\n'):'Sem registros.';
+  $('gameoverMsg').innerHTML=`<span style="color:var(--text-dim);letter-spacing:2px;font-size:0.7rem">SEUS ERROS:</span><br>${wrongList.replace(/\n/g,'<br>')}<br><br><span style="color:var(--text-dim)">Revise o Manual do Agente!</span>`;
+}
+
+/* ═══════════════════════════════════════════════
+   START / RESTART / MISSION 2
+═══════════════════════════════════════════════ */
+function startGame(){
+  resumeAC();BossMusic.stop();GhostMusic.stop();
+  APARTMENTS=MISSION1_ROOMS;
+  virusTriggered=false;
+  State.apartmentIdx=0;State.lives=3;State.phase='password';
+  State.selectedChoices=[];State.errors=0;State.startTime=Date.now();
+  State.wrongAttempts=[];State.tabSwitches=0;State.monsterHp=120;
+  State.currentMission=1;
+  showScreen('screen-game');updateHUD();renderChallenge();
+}
+
+function startMission2(){
+  resumeAC();BossMusic.stop();GhostMusic.stop();
+  APARTMENTS=MISSION2_ROOMS;
+  virusTriggered=false;
+  State.apartmentIdx=0;State.lives=3;State.phase='password';
+  State.selectedChoices=[];State.errors=0;State.startTime=Date.now();
+  State.wrongAttempts=[];State.tabSwitches=0;State.monsterHp=120;
+  State.currentMission=2;
+  showScreen('screen-game');updateHUD();renderChallenge();
+}
+
+/* ═══════════════════════════════════════════════
+   GHOST BOSS MUSIC ENGINE (Mission 2)
+═══════════════════════════════════════════════ */
+const GhostMusic={
+  running:false,nodes:[],intervalId:null,beat:0,
+  _noise(when,dur,vol,loFreq,hiFreq){
+    const buf=AC.createBuffer(1,Math.ceil(AC.sampleRate*dur),AC.sampleRate);
+    const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length*0.5);
+    const src=AC.createBufferSource();src.buffer=buf;
+    const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=(loFreq+hiFreq)/2;bp.Q.value=0.7;
+    const g=AC.createGain();g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+0.02);g.gain.exponentialRampToValueAtTime(0.001,when+dur);
+    src.connect(bp);bp.connect(g);g.connect(this.busGain);src.start(when);src.stop(when+dur+0.05);
+    this.nodes.push(src,bp,g);
+  },
+  _drone(freq,when,dur,vol){
+    const o=AC.createOscillator(),v=AC.createGain();
+    o.connect(v);v.connect(this.busGain);o.type='sine';
+    o.frequency.setValueAtTime(freq,when);o.frequency.linearRampToValueAtTime(freq*0.97,when+dur*0.5);o.frequency.linearRampToValueAtTime(freq,when+dur);
+    v.gain.setValueAtTime(0,when);v.gain.linearRampToValueAtTime(vol,when+0.3);v.gain.exponentialRampToValueAtTime(0.001,when+dur);
+    o.start(when);o.stop(when+dur+0.1);this.nodes.push(o,v);
+  },
+  _scheduleBeat(){
+    if(!this.running)return;
+    const bpm=55;const step=60/bpm/2;const now=AC.currentTime;const b=this.beat%16;
+    // Eerie drones every 8 beats
+    if(b===0){this._drone(55,now,step*7,0.12);this._drone(73.5,now,step*6,0.06);}
+    if(b===8){this._drone(49,now,step*7,0.10);this._drone(61.7,now,step*5,0.05);}
+    // Ghostly noise pulses
+    if([2,6,10,14].includes(b))this._noise(now,0.4,0.06,200,600);
+    if([3,11].includes(b))this._noise(now,0.8,0.08,80,200);
+    // High eerie sweep on some beats
+    if([4,12].includes(b)){
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.connect(g);g.connect(this.busGain);o.type='sine';
+      o.frequency.setValueAtTime(800,now);o.frequency.exponentialRampToValueAtTime(300,now+step*2);
+      g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(0.07,now+0.1);g.gain.exponentialRampToValueAtTime(0.001,now+step*2);
+      o.start(now);o.stop(now+step*2+0.1);this.nodes.push(o,g);
+    }
+    if(this.beat%32===0)this.nodes=this.nodes.filter(n=>{try{n.disconnect();}catch(e){}return false;});
+    this.beat++;
+    this.intervalId=setTimeout(()=>this._scheduleBeat(),(step*1000)-10);
+  },
+  start(){
+    if(this.running)return;resumeAC();this.running=true;this.beat=0;
+    this.busGain=AC.createGain();this.busGain.gain.setValueAtTime(0,AC.currentTime);
+    this.busGain.gain.linearRampToValueAtTime(0.9,AC.currentTime+3);this.busGain.connect(masterGain);
+    this._scheduleBeat();
+  },
+  stop(){
+    if(!this.running)return;this.running=false;clearTimeout(this.intervalId);
+    if(this.busGain){
+      this.busGain.gain.setValueAtTime(this.busGain.gain.value,AC.currentTime);
+      this.busGain.gain.linearRampToValueAtTime(0,AC.currentTime+1.5);
+      setTimeout(()=>{try{this.busGain.disconnect();}catch(e){}this.nodes=[];},1700);
+    }
+  }
+};
+function saveResult(result){
+  const elapsed=Math.floor((Date.now()-State.startTime)/1000);
+  const now=new Date();
+  const entry={
+    id:Date.now(),
+    team:State.teamName,
+    players:State.players.join(', '),
+    date:now.toLocaleDateString('pt-BR'),
+    time:now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
+    result:result,
+    mission:State.currentMission,
+    errors:State.errors,
+    livesLeft:State.lives,
+    timeSec:elapsed,
+    tabSwitches:State.tabSwitches,
+    lastApt:APARTMENTS[State.apartmentIdx].number,
+    wrongAttempts:State.wrongAttempts
+  };
+  try{
+    const existing=JSON.parse(localStorage.getItem('arcane_results')||'[]');
+    existing.unshift(entry);
+    localStorage.setItem('arcane_results',JSON.stringify(existing.slice(0,200)));
+  }catch(e){}
+}
+
+/* ═══════════════════════════════════════════════
+   TEACHER MODAL
+═══════════════════════════════════════════════ */
+const TEACHER_PASS='123456788';
+let teacherAuthed=false;
+
+function openTeacherModal(){
+  $('modal-teacher').classList.add('show');
+  if(!teacherAuthed){
+    $('teacher-gate').classList.remove('hidden');
+    $('teacher-dashboard').classList.add('hidden');
+    $('teacherPassInput').value='';
+    $('teacherPassError').style.display='none';
+    setTimeout(()=>$('teacherPassInput').focus(),100);
+  } else {
+    renderDashboard();
+  }
+}
+
+function closeTeacherModal(){
+  $('modal-teacher').classList.remove('show');
+}
+
+function checkTeacherPass(){
+  const val=$('teacherPassInput').value;
+  if(val===TEACHER_PASS){
+    teacherAuthed=true;
+    $('teacher-gate').classList.add('hidden');
+    $('teacher-dashboard').classList.remove('hidden');
+    renderDashboard();
+  } else {
+    $('teacherPassError').style.display='block';
+    $('teacherPassInput').value='';
+    $('teacherPassInput').focus();
+    setTimeout(()=>$('teacherPassError').style.display='none',2500);
+  }
+}
+
+function renderDashboard(){
+  let data=[];
+  try{data=JSON.parse(localStorage.getItem('arcane_results')||'[]');}catch(e){}
+
+  // Summary
+  const total=data.length;
+  const wins=data.filter(d=>d.result==='win').length;
+  const losses=data.filter(d=>d.result==='loss').length;
+  const aborts=data.filter(d=>d.result==='aborted').length;
+  const avgErr=total>0?(data.reduce((a,d)=>a+d.errors,0)/total).toFixed(1):0;
+  const avgTime=total>0?Math.floor(data.reduce((a,d)=>a+d.timeSec,0)/total):0;
+  const tabFlags=data.filter(d=>d.tabSwitches>0).length;
+
+  $('dashSummary').innerHTML=`
+    <div class="summary-card"><div class="summary-num" style="color:var(--teal)">${total}</div><div class="summary-lbl">SESSÕES TOTAL</div></div>
+    <div class="summary-card"><div class="summary-num" style="color:var(--green)">${wins}</div><div class="summary-lbl">VITÓRIAS</div></div>
+    <div class="summary-card"><div class="summary-num" style="color:var(--red)">${losses}</div><div class="summary-lbl">DERROTAS</div></div>
+    <div class="summary-card"><div class="summary-num" style="color:var(--amber)">${aborts}</div><div class="summary-lbl">ABORTADAS</div></div>
+    <div class="summary-card"><div class="summary-num" style="color:var(--purple-hi)">${avgErr}</div><div class="summary-lbl">ERROS MÉDIO</div></div>
+    <div class="summary-card"><div class="summary-num" style="color:${tabFlags>0?'var(--red)':'var(--green)'}">${tabFlags}</div><div class="summary-lbl">C/ TROCA ABA</div></div>
+  `;
+
+  if(data.length===0){
+    $('dashTable').innerHTML='<div class="no-data">📭 NENHUM REGISTRO AINDA.<br>As equipes precisam jogar primeiro.</div>';
+    return;
+  }
+
+  const rows=data.map(d=>{
+    const resultBadge=d.result==='win'?'<span class="result-badge badge-win">✅ VITÓRIA</span>':
+      d.result==='loss'?'<span class="result-badge badge-loss">❌ DERROTA</span>':
+      '<span class="result-badge badge-abort">⚠ ABORTADA</span>';
+    const tabWarn=d.tabSwitches>0?`<span class="tab-warn">⚠${d.tabSwitches}</span>`:'—';
+    const timeStr=`${Math.floor(d.timeSec/60)}m${d.timeSec%60}s`;
+    return `<tr>
+      <td><strong style="color:var(--purple-hi)">${d.team||'—'}</strong></td>
+      <td style="color:var(--text-dim);font-size:0.72rem">${d.players||'—'}</td>
+      <td>${resultBadge}</td>
+      <td style="color:var(--text)">${d.lastApt}</td>
+      <td style="color:var(--red)">${d.errors}</td>
+      <td style="color:var(--text)">${d.livesLeft}</td>
+      <td style="color:var(--amber)">${timeStr}</td>
+      <td>${tabWarn}</td>
+      <td style="color:var(--text-dim);font-size:0.7rem">${d.date} ${d.time}</td>
+    </tr>`;
+  }).join('');
+
+  $('dashTable').innerHTML=`
+    <table class="results-table">
+      <thead><tr>
+        <th>EQUIPE</th><th>MEMBROS</th><th>RESULTADO</th>
+        <th>ÚLTIMO APT</th><th>ERROS</th><th>VIDAS</th>
+        <th>TEMPO</th><th>TROCA ABA</th><th>DATA/HORA</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function clearAllData(){
+  if(confirm('Tem certeza? Todos os registros de desempenho serão apagados permanentemente!')){
+    localStorage.removeItem('arcane_results');
+    renderDashboard();
+  }
+}
+
+function exportCSV(){
+  let data=[];
+  try{data=JSON.parse(localStorage.getItem('arcane_results')||'[]');}catch(e){}
+  if(data.length===0){alert('Nenhum dado para exportar!');return;}
+  const headers='Equipe,Membros,Resultado,Último Apto,Erros,Vidas,Tempo(s),Troca de Aba,Data,Hora\n';
+  const rows=data.map(d=>`"${d.team}","${d.players}",${d.result},${d.lastApt},${d.errors},${d.livesLeft},${d.timeSec},${d.tabSwitches},"${d.date}","${d.time}"`).join('\n');
+  const blob=new Blob(['\uFEFF'+headers+rows],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`arcane_resultados_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();URL.revokeObjectURL(url);
+}
+
+/* ═══════════════════════════════════════════════
+   REFERENCE CARD TOGGLE
+═══════════════════════════════════════════════ */
+$('refToggle').addEventListener('click',()=>{
+  const body=$('refBody');const arrow=$('refArrow');
+  body.classList.toggle('hidden');
+  arrow.textContent=body.classList.contains('hidden')?'▼':'▲';
+});
+
+/* ═══════════════════════════════════════════════
+   EVENT BINDINGS
+═══════════════════════════════════════════════ */
+$('btnStartGame').addEventListener('click',()=>showScreen('screen-register'));
+$('btnRestart').addEventListener('click',()=>showScreen('screen-register'));
+$('btnRestartGO').addEventListener('click',()=>showScreen('screen-register'));
+document.addEventListener('click',()=>resumeAC(),{once:true});
+
+// Close teacher modal on backdrop click
+$('modal-teacher').addEventListener('click',e=>{if(e.target===$('modal-teacher'))closeTeacherModal();});
+
+// Teacher pass input: Enter key
+$('teacherPassInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.stopPropagation();checkTeacherPass();} });
+
+/* ═══════════════════════════════════════════════
+   SPLASH SCREEN
+═══════════════════════════════════════════════ */
+function typeInto(id,text,speed,cb,sound=true){
+  const el=$(id);if(!el)return;
+  el.textContent='';let i=0;
+  function tick(){
+    if(i<text.length){
+      el.textContent+=text[i++];
+      if(sound&&i%2===0)playTypeClick(); // click every 2 chars to avoid spam
+      setTimeout(tick,speed+(Math.random()*speed*0.4));
+    } else if(cb) setTimeout(cb,200);
+  }
+  tick();
+}
+
+function showEl(id,cls='show'){const el=$(id);if(el)el.classList.add(cls);}
+function hideEl(id){const el=$(id);if(el)el.style.opacity='0';}
+
+function endSplash(){
+  const sp=$('screen-splash');
+  sp.style.transition='opacity 0.7s ease';
+  sp.style.opacity='0';
+  setTimeout(()=>showScreen('screen-intro'),700);
+}
+
+function startSplash(){
+  const cursor=$('tCursor');
+  // Radio static burst at the very beginning
+  setTimeout(()=>{
+    resumeAC();
+    playRadioStatic(1.1);
+    // Short stutter noises
+    setTimeout(()=>playRadioStatic(0.25),350);
+    setTimeout(()=>playRadioStatic(0.15),520);
+
+    setTimeout(()=>{
+      typeInto('tLine1','CONEXÃO SEGURA ESTABELECIDA',28,()=>{
+        playRadioBeep();
+        setTimeout(()=>{
+          playRadioStatic(0.3);
+          typeInto('tLine2','IDENTIFICANDO AMEAÇA... NÍVEL OMEGA CONFIRMADO',22,()=>{
+            playRadioBeep();
+            setTimeout(()=>{
+              typeInto('tLine3','LOCALIZAÇÃO: EDIFÍCIO NUMÉRICA — ANDARES 1 A 6',22,()=>{
+                playRadioBeep();
+                setTimeout(()=>{
+                  playRadioStatic(0.2);
+                  typeInto('tLine4','INICIANDO PROTOCOLO DE RECRUTAMENTO DE AGENTES',22,()=>{
+                    // Final double-beep confirm
+                    playRadioBeep();
+                    setTimeout(()=>playRadioBeep(),250);
+                    if(cursor)cursor.style.display='none';
+                    // Fade terminal, show logo
+                    setTimeout(()=>{
+                      const term=$('splashTerminal');
+                      if(term){term.style.transition='opacity 0.6s';term.style.opacity='0';}
+                      setTimeout(()=>{
+                        if(term)term.style.display='none';
+                        showEl('splashLogo');
+                        // Story lines
+                        setTimeout(()=>{
+                          $('sLine1').innerHTML=`Em algum lugar do <strong>Edifício Numérica</strong>, uma criatura alienígena está apagando a memória dos inocentes com sua <em>aura mental</em>.`;
+                          showEl('sLine1');
+                          setTimeout(()=>{
+                            $('sLine2').innerHTML=`O <strong>Devorador de Mentes</strong> avança andar por andar. Apenas agentes com <em>raciocínio matemático afiado</em> podem abrir cada porta e detê-lo.`;
+                            showEl('sLine2');
+                            setTimeout(()=>{
+                              $('sLine3').innerHTML=`A <strong>A.R.C.A.N.E.</strong> precisa de você. Reúna sua equipe, aguceie sua mente e prepare-se para resolver os <em>mistérios numéricos</em> que vão salvar o mundo.`;
+                              showEl('sLine3');
+                              setTimeout(()=>showEl('splashCta'),1600);
+                            },1600);
+                          },1600);
+                        },600);
+                      },700);
+                    },900);
+                  });
+                },400);
+              });
+            },400);
+          });
+        },400);
+      });
+    },900);
+  },400);
+}
+
+// Auto-inicia o splash ao carregar
+startSplash();
+</script>
+</body>
+</html>
